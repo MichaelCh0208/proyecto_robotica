@@ -1,0 +1,62 @@
+# ------------------------------------------------------------
+# Proyecto robotica — archivos locales y generados
+# ------------------------------------------------------------
+
+# Python: cachés y archivos compilados
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Entornos virtuales y variables de entorno
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# Configuracion local de editores y Obsidian
+.vscode/
+.idea/
+.obsidian/
+*.swp
+*.swo
+*~
+
+# Archivos temporales y del sistema operativo
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*.bak
+*.log
+
+# Resultados generados por el generador (no el codigo fuente)
+# Conservar en Git solo ejemplos seleccionados de forma explicita.
+*.npz
+*.npy
+
+# Exportaciones temporales de mundos (ajustar si se decide versionarlas)
+# No ignoramos todos los .sdf: algunos pueden ser mundos de referencia.
+mundos_generados/
+worlds_generados/
+
+# Paquetes y compilaciones
+build/
+dist/
+*.egg-info/
+
+# Grabaciones y archivos comprimidos auxiliares
+*.mp4
+*.avi
+*.mov
+*.zip
+
+# Archivos de imagenes (.png, .jpg, etc.) NO se ignoran:
+# son necesarios para los enlaces relativos del Markdown.
