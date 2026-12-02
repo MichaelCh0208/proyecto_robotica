@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sdf version="1.9">
+  <world name="interseccion_t">
+    <physics name="default_physics" type="ode"><max_step_size>0.001</max_step_size><real_time_factor>1</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <light name="sun" type="directional"><pose>0 0 10 0 0 0</pose><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.2 0.2 0.2 1</specular><attenuation><range>1000</range></attenuation><direction>-0.5 0.3 -1</direction></light>
+    <model name="suelo"><static>true</static><link name="link"><collision name="col"><geometry><box><size>12 12 0.1</size></box></geometry></collision><visual name="vis"><geometry><box><size>12 12 0.1</size></box></geometry><material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.7 0.7 0.7 1</diffuse></material></visual></link><pose>0 0 -0.05 0 0 0</pose></model>
+    <!-- Pasillo de entrada X, paredes a +/-0.4; T en x=2.2..3.0 -->
+    <include>
+      <uri>model://turtlebot3_burger</uri>
+      <name>burger</name>
+      <pose>1.0 -0.10 0.01 0 0 -0.174532925</pose>
+    </include>
+  <model name="pared_izquierda"><static>true</static><pose>1.0 0.45 0.30 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>6.0 0.1 0.60</size></box></geometry></collision><visual name="visual"><geometry><box><size>6.0 0.1 0.60</size></box></geometry></visual></link></model><model name="pared_derecha"><static>true</static><pose>1.0 -0.45 0.30 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>6.0 0.1 0.60</size></box></geometry></collision><visual name="visual"><geometry><box><size>6.0 0.1 0.60</size></box></geometry></visual></link></model><model name="pared_frontal"><static>true</static><pose>3.05 0.0 0.30 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>0.1 0.9 0.60</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.1 0.9 0.60</size></box></geometry></visual></link></model><model name="pared_trasera"><static>true</static><pose>-2.05 0 0.30 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>0.1 0.9 0.60</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.1 0.9 0.60</size></box></geometry></visual></link></model></world>
+</sdf>

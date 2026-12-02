@@ -1,0 +1,43 @@
+ruta_relativa,clasificacion,bytes,sha256_12,copias_identicas
+proyecto_robotica/generador_laberinto/generar_laberinto.py,GENERADOR (OTRO SUBSISTEMA),8028,86ee4bef5e75,
+retorno_al_cruce_optimizado.py,DEPENDENCIA_ACTIVA / REFERENCIA,16779,260e7084d5de,
+giro_retorno_180_cruce.py,DEPENDENCIA_ACTIVA / REFERENCIA,8754,a3e260bfdb72,
+seguimiento_final_cruce_cuatro_direcciones.py,DEPENDENCIA_ACTIVA / REFERENCIA,11201,ac059422db8d,
+navegacion_l_integrada.py,REFERENCIA HISTORICA / REGRESION,32380,cec3e812e608,"navegacion_l_integrada.py,navegacion_l_integrada.py"
+retorno_al_cruce.py,REFERENCIA HISTORICA / REGRESION,13358,92ffa03c7955,
+diagnostico_tiempo_velocidad.py,DIAGNOSTICO / PRUEBA,3858,3858c630113c,
+giro_interseccion_t.py,REFERENCIA HISTORICA / REGRESION,22770,dedb36954cd0,
+recuperacion_pasillo_l.py,REFERENCIA HISTORICA / REGRESION,30395,3504ded9efa1,
+recuperacion_interseccion_t.py,REFERENCIA HISTORICA / REGRESION,32682,025df91e24cd,
+aproximacion_interseccion_t.py,REFERENCIA HISTORICA / REGRESION,17612,30917a8238f7,
+prueba_giro_90.py,DIAGNOSTICO / PRUEBA,10861,cab0cb35b305,
+seguimiento_final_interseccion_t.py,REFERENCIA HISTORICA / REGRESION,40078,95808c4aa8bf,
+ensayo_velocidad_cruce_cuatro_direcciones.py,DEPENDENCIA_ACTIVA / REFERENCIA,13381,16430cf950a0,
+recuperacion_cruce_cuatro_direcciones.py,DEPENDENCIA_ACTIVA / REFERENCIA,14737,daf8b71794d2,
+detector_aperturas.py,DIAGNOSTICO / PRUEBA,7888,6f7791839d4f,
+detector_aperturas_v2.py,DIAGNOSTICO / PRUEBA,11904,ecc613dfee96,"detector_aperturas_v2.py,detector_aperturas_v2.py,detector_aperturas_v2.py"
+escenarios/lanzar_esquina_l.launch.py,LANZAMIENTO/ESCENARIO,2000,d0b014fe0105,
+soporte_integracion/detector_aperturas_v2.py,SOPORTE,11904,ecc613dfee96,"detector_aperturas_v2.py,detector_aperturas_v2.py,detector_aperturas_v2.py"
+soporte_integracion/geometria_cruce.py,DEPENDENCIA_ACTIVA / REFERENCIA,3582,6c03103856f2,
+soporte_integracion/__init__.py,SOPORTE,0,e3b0c44298fc,"__init__.py,__init__.py"
+soporte_integracion/recuperacion_pasillo_l_v2.py,DEPENDENCIA_ACTIVA / REFERENCIA,28173,61e1dd1236de,"recuperacion_pasillo_l_v2.py,recuperacion_pasillo_l_v2.py"
+Integracion_Fase2_L_parada_final/navegacion_autonoma/geometria_l.py,COPIA ANIDADA / PAQUETE HISTORICO,3909,b9108b02e239,"geometria_l.py,geometria_l.py"
+Integracion_Fase2_L_parada_final/navegacion_autonoma/navegacion_l_integrada.py,COPIA ANIDADA / PAQUETE HISTORICO,32380,cec3e812e608,"navegacion_l_integrada.py,navegacion_l_integrada.py"
+Integracion_Fase2_L_parada_final/navegacion_autonoma/soporte_integracion/recuperacion_pasillo_l_v2.py,COPIA ANIDADA / PAQUETE HISTORICO,28173,61e1dd1236de,"recuperacion_pasillo_l_v2.py,recuperacion_pasillo_l_v2.py"
+Integracion_Fase2_L_parada_final/navegacion_autonoma/soporte_integracion/detector_aperturas_v2.py,COPIA ANIDADA / PAQUETE HISTORICO,11904,ecc613dfee96,"detector_aperturas_v2.py,detector_aperturas_v2.py,detector_aperturas_v2.py"
+Integracion_Fase2_L_parada_final/navegacion_autonoma/soporte_integracion/__init__.py,COPIA ANIDADA / PAQUETE HISTORICO,0,e3b0c44298fc,"__init__.py,__init__.py"
+Integracion_Fase2_L_parada_final/tests/test_geometria_l.py,COPIA ANIDADA / PAQUETE HISTORICO,2352,bc0fb59fb512,test_geometria_l.py
+Integracion_Fase2_L_parada_final/tests/simulacion_sintetica.py,COPIA ANIDADA / PAQUETE HISTORICO,4782,251843cad105,simulacion_sintetica.py
+navegacion_autonoma/geometria_l.py,COPIA ANIDADA / PAQUETE HISTORICO,3909,b9108b02e239,"geometria_l.py,geometria_l.py"
+navegacion_autonoma/navegacion_l_integrada.py,COPIA ANIDADA / PAQUETE HISTORICO,32380,cec3e812e608,"navegacion_l_integrada.py,navegacion_l_integrada.py"
+navegacion_autonoma/soporte_integracion/recuperacion_pasillo_l_v2.py,COPIA ANIDADA / PAQUETE HISTORICO,28173,61e1dd1236de,"recuperacion_pasillo_l_v2.py,recuperacion_pasillo_l_v2.py"
+navegacion_autonoma/soporte_integracion/detector_aperturas_v2.py,COPIA ANIDADA / PAQUETE HISTORICO,11904,ecc613dfee96,"detector_aperturas_v2.py,detector_aperturas_v2.py,detector_aperturas_v2.py"
+navegacion_autonoma/soporte_integracion/__init__.py,COPIA ANIDADA / PAQUETE HISTORICO,0,e3b0c44298fc,"__init__.py,__init__.py"
+diagnostico_interseccion_t.py,DIAGNOSTICO / PRUEBA,6086,4dd602fa22f6,
+diagnostico_cruce_cuatro_direcciones.py,DIAGNOSTICO / PRUEBA,6956,666c6fb34839,
+giro_cruce_cuatro_direcciones.py,DEPENDENCIA_ACTIVA / REFERENCIA,8200,444665f5be19,
+geometria_l.py,DEPENDENCIA_ACTIVA / REFERENCIA,3909,b9108b02e239,"geometria_l.py,geometria_l.py"
+aproximacion_cruce_cuatro_direcciones.py,DEPENDENCIA_ACTIVA / REFERENCIA,15965,52aeecc10128,
+test_geometria_cruce.py,DIAGNOSTICO / PRUEBA,2123,99f70da12089,
+proyecto_robotica/tests/test_geometria_l.py,COPIA ANIDADA / PAQUETE HISTORICO,2352,bc0fb59fb512,test_geometria_l.py
+proyecto_robotica/tests/simulacion_sintetica.py,COPIA ANIDADA / PAQUETE HISTORICO,4782,251843cad105,simulacion_sintetica.py

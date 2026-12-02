@@ -60,3 +60,43 @@ dist/
 
 # Archivos de imagenes (.png, .jpg, etc.) NO se ignoran:
 # son necesarios para los enlaces relativos del Markdown.
+
+
+# ------------------------------------------------------------
+# ROS 2, Gazebo y simulaciones
+# ------------------------------------------------------------
+
+# Carpetas generadas durante ejecuciones de ROS 2
+install/
+log/
+logs/
+
+# Grabaciones de ROS 2
+*.db3
+*.mcap
+*.db3-shm
+*.db3-wal
+
+# Archivos generados por Gazebo
+*.state
+
+# ------------------------------------------------------------
+# Resultados experimentales temporales
+# ------------------------------------------------------------
+
+# Registros CSV de ejecuciones de navegación
+navegacion_autonoma/control/resultados_intersecciones/*.csv
+
+# Resultados auxiliares de pruebas
+*.prof
+*.pstats
+
+# ------------------------------------------------------------
+# Archivos temporales de editores
+# ------------------------------------------------------------
+
+*.orig
+*.rej
+*.swn
+*.sublime-workspace
+
