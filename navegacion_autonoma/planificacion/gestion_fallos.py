@@ -30,10 +30,13 @@ CAUSAS_FALLO = frozenset({
 
 @dataclass(frozen=True)
 class Dictamen:
+    """Snapshot de estado; los dos últimos campos exponen el plazo reservado."""
     estado: str  # libre | en_curso | llegada_confirmada | bloqueado
     accion: str  # ninguna | esperar | autorizar_llegada | solicitar_parada
     razon: str
     id_maniobra: Optional[str]
+    inicio_monotonico_s: Optional[float] = None
+    limite_s: Optional[float] = None
 
 
 class GestorFallos:
@@ -57,13 +60,18 @@ class GestorFallos:
         return self._estado
 
     def estado_actual(self) -> Dictamen:
+        inicio = self._inicio
+        limite = self._limite
         if self._estado == 'bloqueado':
-            return Dictamen('bloqueado', 'solicitar_parada', self._causa or 'fallo', self._id)
+            return Dictamen('bloqueado', 'solicitar_parada', self._causa or 'fallo',
+                            self._id, inicio, limite)
         if self._estado == 'llegada_confirmada':
             return Dictamen('llegada_confirmada', 'autorizar_llegada',
-                            'Esperando que el orquestador registre la llegada DFS', self._id)
+                            'Esperando que el orquestador registre la llegada DFS',
+                            self._id, inicio, limite)
         if self._estado == 'en_curso':
-            return Dictamen('en_curso', 'esperar', 'Movimiento aun no confirmado', self._id)
+            return Dictamen('en_curso', 'esperar', 'Movimiento aun no confirmado',
+                            self._id, inicio, limite)
         return Dictamen('libre', 'ninguna', 'Sin maniobra pendiente en el supervisor', None)
 
     def iniciar(self, id_maniobra: str, ahora_s: float, limite_s: float) -> Dictamen:
