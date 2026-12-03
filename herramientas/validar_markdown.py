@@ -17,8 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_DIRS = {".git", ".obsidian", ".cache", "__pycache__", "node_modules"}
 BACKUP_SUFFIXES = ("~", ".bak", ".backup", ".orig", ".old", ".tmp")
-BAD_MACROS = (r"\operatorname",)
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+MATH_RE = re.compile(r"\$\$(.*?)\$\$|(?<!\\)\$(?!\$)(.*?)(?<!\\)\$|\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
+UNSUPPORTED_MATH_MACRO_RE = re.compile(r"\\(tag\*?|operatorname|label|eqref|ref)(?=\s*\{|\b)")
 
 
 @dataclass
@@ -114,12 +115,6 @@ def validate_file(path: Path, root: Path = ROOT) -> list[Issue]:
         if depth:
             issues.append(Issue("ERROR", "mermaid-syntax", path, start_line,
                                 "subgraph sin end", "cerrar el bloque subgraph con end"))
-    for macro in BAD_MACROS:
-        for match in re.finditer(re.escape(macro), active):
-            issues.append(Issue("ERROR", "latex-macro", path, _line_at(active, match.start()),
-                                f"Macro incompatible detectada: {macro}",
-                                "usar una función compatible como \\mathrm{nombre}"))
-
     # Check paired inline/display delimiters and reject legacy escaped forms.
     for opener, closer in ((r"\(", r"\)"), (r"\[", r"\]")):
         if opener in active or closer in active:
@@ -171,21 +166,32 @@ def validate_file(path: Path, root: Path = ROOT) -> list[Issue]:
                             f"Entorno {env} sin cerrar", "añadir \\end{" + env + "}"))
 
     # Extract complete math spans first; equations commonly span multiple lines.
-    math_spans = re.findall(r"\$\$(.*?)\$\$|(?<!\\)\$(?!\$)(.*?)(?<!\\)\$|\\\((.*?)\\\)|\\\[(.*?)\\\]",
-                            active, flags=re.DOTALL)
-    for span in math_spans:
-        formula = next((part for part in span if part), "")
+    for span_match in MATH_RE.finditer(active):
+        group = next(index for index, value in enumerate(span_match.groups(), 1) if value is not None)
+        formula = span_match.group(group)
+        formula_start = span_match.start(group)
+        for macro_match in UNSUPPORTED_MATH_MACRO_RE.finditer(formula):
+            macro = "\\" + macro_match.group(1)
+            if macro.startswith("\\tag"):
+                suggestion = r"usar \qquad\text{(n)} para conservar la numeración"
+            elif macro == r"\operatorname":
+                suggestion = r"usar \mathrm{nombre} para nombres de función"
+            else:
+                suggestion = "usar una referencia textual o un enlace Markdown a la ecuación"
+            issues.append(Issue("ERROR", "latex-macro", path,
+                                _line_at(active, formula_start + macro_match.start()),
+                                f"Macro matemática que puede deformarse en GitHub: {macro}", suggestion))
         balance = 0
         for char_index, char in enumerate(formula):
             if char in "{}" and (char_index == 0 or formula[char_index - 1] != "\\"):
                 balance += 1 if char == "{" else -1
                 if balance < 0:
-                    issues.append(Issue("ERROR", "latex-brace", path, _line_at(active, active.find(formula)),
+                    issues.append(Issue("ERROR", "latex-brace", path, _line_at(active, formula_start),
                                         "Llave de cierre sin apertura en expresión matemática",
                                         "revisar el balance de llaves"))
                     balance = 0
         if balance:
-            issues.append(Issue("ERROR", "latex-brace", path, _line_at(active, active.find(formula)),
+            issues.append(Issue("ERROR", "latex-brace", path, _line_at(active, formula_start),
                                 "Llaves desbalanceadas en expresión matemática",
                                 "revisar las llaves de comandos y subíndices"))
 

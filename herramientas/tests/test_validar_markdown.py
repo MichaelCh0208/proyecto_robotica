@@ -16,6 +16,17 @@ class MarkdownValidatorTests(unittest.TestCase):
         issues = self.check("$\\operatorname{sin}(x)$\n\n```tex\n\\operatorname{literal}\n```\n")
         self.assertEqual([issue.code for issue in issues], ["latex-macro"])
 
+    def test_flags_tag_variants_and_equation_references_inside_math(self):
+        content = "$$x=1\\tag{2}$$\n$y=2\\tag*{3}$\n$z=\\eqref{eq:z}+\\ref{eq:x}+\\label{eq:z}$\n"
+        issues = self.check(content)
+        macros = [issue.message.rsplit(": ", 1)[-1] for issue in issues if issue.code == "latex-macro"]
+        self.assertEqual(macros, [r"\tag", r"\tag*", r"\eqref", r"\ref", r"\label"])
+
+    def test_does_not_flag_textual_references_or_literal_examples(self):
+        content = ("La ecuación \\ref{eq:x} se cita en texto.\n"
+                   "`\\tag{4}`\n```tex\n\\label{eq:x} \\eqref{eq:x}\n```\n")
+        self.assertFalse([issue for issue in self.check(content) if issue.code == "latex-macro"])
+
     def test_flags_unclosed_math_and_code_fence(self):
         codes = {issue.code for issue in self.check("$x + 1\n\n```py\nprint(1)\n")}
         self.assertIn("math-delimiter", codes)

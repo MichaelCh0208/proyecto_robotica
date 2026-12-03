@@ -153,7 +153,7 @@ $$
 Despejando obtenemos la ecuación que utilizamos:
 
 $$
-\boxed{e_y\approx\frac{d_i-d_d}{2}.}\tag{1}
+\boxed{e_y\approx\frac{d_i-d_d}{2}.}\qquad\text{(1)}
 $$
 
 ![Deducción geométrica del error lateral](imagenes/02_error_lateral.png)
@@ -180,7 +180,7 @@ $$
 de donde:
 
 $$
-\boxed{e_y=\frac{r_i-r_d}{2}\cos(e_\theta).}\tag{2}
+\boxed{e_y=\frac{r_i-r_d}{2}\cos(e_\theta).}\qquad\text{(2)}
 $$
 
 Para $e_\theta$ pequeño, $\cos(e_\theta)\approx1$ y recuperamos la ecuación (1). En el código usamos esa **aproximación sencilla**, validada principalmente en el pasillo recto; no implementamos explícitamente el factor $\cos(e_\theta)$.
@@ -200,7 +200,7 @@ Un robot podría estar centrado **en un instante** y, sin embargo, apuntar hacia
 Cada rayo LiDAR proporciona una longitud $r_k$ y una dirección $\theta_k$. Considerando al sensor como origen local, sus extremos en coordenadas cartesianas son:
 
 $$
-\boxed{P_k=(x_k,y_k)=(r_k\cos\theta_k,\;r_k\sin\theta_k).}\tag{3}
+\boxed{P_k=(x_k,y_k)=(r_k\cos\theta_k,\;r_k\sin\theta_k).}\qquad\text{(3)}
 $$
 
 Aplicamos esta transformación a los rayos próximos a 60° y 120°. Si ambos alcanzan la pared izquierda, sus extremos $P_1$ y $P_2$ permiten estimar la dirección de esa recta. El vector entre ellos es:
@@ -212,7 +212,7 @@ $$
 De ahí se obtiene el ángulo dirigido:
 
 $$
-\boxed{\alpha_0=\mathrm{atan2}(y_2-y_1,\;x_2-x_1).}\tag{4}
+\boxed{\alpha_0=\mathrm{atan2}(y_2-y_1,\;x_2-x_1).}\qquad\text{(4)}
 $$
 
 ### 4.3. Normalización: una recta no tiene orientación única
@@ -220,13 +220,13 @@ $$
 Una pared sigue siendo la misma recta si miramos su vector director en sentido contrario. Por tanto, una estimación de 179° representa prácticamente la misma inclinación que −1°. En el programa normalizamos a un intervalo de longitud $\pi$:
 
 $$
-\boxed{\alpha=\left((\alpha_0+\tfrac\pi2)\bmod\pi\right)-\tfrac\pi2.}\tag{5}
+\boxed{\alpha=\left((\alpha_0+\tfrac\pi2)\bmod\pi\right)-\tfrac\pi2.}\qquad\text{(5)}
 $$
 
 Cuando el robot gira $+10^\circ$ hacia la izquierda, una pared paralela al pasillo se ve girada aproximadamente $-10^\circ$ en el marco del robot. Por eso definimos:
 
 $$
-\boxed{e_\theta=-\alpha.}\tag{6}
+\boxed{e_\theta=-\alpha.}\qquad\text{(6)}
 $$
 
 - $e_\theta>0$: robot orientado hacia la izquierda respecto al pasillo.
@@ -285,7 +285,7 @@ Si el robot está centrado, el espacio desde su centro hasta cualquiera de las p
 $$
 \frac M2\geq R+\varepsilon
 \quad\Longleftrightarrow\quad
-\boxed{M\geq2(R+\varepsilon).}\tag{7}
+\boxed{M\geq2(R+\varepsilon).}\qquad\text{(7)}
 $$
 
 Con nuestros valores:
@@ -305,7 +305,7 @@ $$
 La **holgura geométrica adicional** tras reservar la envolvente y el margen es:
 
 $$
-\boxed{h=\frac M2-|e_y|-(R+\varepsilon).}\tag{8}
+\boxed{h=\frac M2-|e_y|-(R+\varepsilon).}\qquad\text{(8)}
 $$
 
 Para un robot desplazado 15 cm:
@@ -378,7 +378,7 @@ $$
 Con la reserva $\delta$, la separación necesaria antes de la pared sería:
 
 $$
-\boxed{d_{\mathrm{reserva}}>v_c t_r+\frac{v_c t_f}{2}+\delta.}\tag{9}
+\boxed{d_{\mathrm{reserva}}>v_c t_r+\frac{v_c t_f}{2}+\delta.}\qquad\text{(9)}
 $$
 
 Esta ecuación es un **modelo simplificado para razonar sobre márgenes**. No supusimos que la desaceleración real de Gazebo fuera exactamente constante; por eso realizamos mediciones.
@@ -414,7 +414,7 @@ $$
 Por tanto:
 
 $$
-\boxed{d_{\mathrm{centro}}=d_{\mathrm{LiDAR}}+x_s.}\tag{10}
+\boxed{d_{\mathrm{centro}}=d_{\mathrm{LiDAR}}+x_s.}\qquad\text{(10)}
 $$
 
 ### 7.2. Estimación del desplazamiento a partir de nuestra prueba
@@ -450,7 +450,7 @@ $$
 Usando (10), la lectura umbral del sensor debe ser:
 
 $$
-\boxed{d_{\mathrm{LiDAR,umbral}}=\frac M2+\delta_f-x_s.}\tag{11}
+\boxed{d_{\mathrm{LiDAR,umbral}}=\frac M2+\delta_f-x_s.}\qquad\text{(11)}
 $$
 
 Sustituyendo:
@@ -476,7 +476,7 @@ Volvemos a la figura del rayo frontal girado de la sección 4.5. Mientras el rob
 Nuestra propuesta inicial fue combinar el error lateral y el angular con una ley proporcional:
 
 $$
-\boxed{\omega=K_y e_y-K_\theta e_\theta.}\tag{12}
+\boxed{\omega=K_y e_y-K_\theta e_\theta.}\qquad\text{(12)}
 $$
 
 La señal del término lateral debe producir un giro **hacia el centro**, mientras el término angular debe contrarrestar la inclinación existente. Con nuestra convención, un robot a la derecha tiene $e_y>0$ y necesita, en principio, un giro positivo (hacia la izquierda). Si ya apunta demasiado a la izquierda, el término $-K_\theta e_\theta$ compensa ese exceso.
@@ -488,7 +488,7 @@ Si se incrementa demasiado $K_y$, una pequeña desviación lateral produce una o
 Por tanto se adoptó:
 
 $$
-\boxed{\omega=\mathrm{sat}(\omega,-0.30,0.30)\ \mathrm{rad/s}.}\tag{13}
+\boxed{\omega=\mathrm{sat}(\omega,-0.30,0.30)\ \mathrm{rad/s}.}\qquad\text{(13)}
 $$
 
 La función $\mathrm{sat}(z,a,b)=\max(a,\min(z,b))$ mantiene la señal dentro de un intervalo. Este límite modera la maniobra, **pero no garantiza por sí solo que nunca haya una colisión**: también se necesitan comprobaciones de distancia lateral, orientación y velocidad.
