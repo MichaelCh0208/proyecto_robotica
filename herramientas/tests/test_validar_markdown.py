@@ -33,8 +33,26 @@ class MarkdownValidatorTests(unittest.TestCase):
         self.assertIn("fence-unclosed", codes)
 
     def test_multiline_balanced_formula_is_valid(self):
-        issues = self.check("$$\n\\frac{a}{b} + \\left\\{x\\right.\n$$\n")
-        self.assertFalse([issue for issue in issues if issue.code == "latex-brace"])
+        issues = self.check("$$\n\\frac{a}{b} + \\left\\lbrace x \\right\\rbrace\n$$\n")
+        self.assertFalse(issues)
+
+    def test_flags_markdown_sensitive_visible_brace_escapes(self):
+        content = "$\\boxed{A\\{x\\}}$\n```tex\nA\\{x\\}\n```\n"
+        issues = self.check(content)
+        self.assertEqual([issue.code for issue in issues], ["markdown-latex-escape", "markdown-latex-escape"])
+
+    def test_flags_unmatched_named_braces_and_left_right(self):
+        codes = {issue.code for issue in self.check("$\\lbrace x$\n$\\left( x \\right]$\n")}
+        self.assertIn("latex-brace-delimiter", codes)
+        self.assertIn("latex-left-right", codes)
+
+    def test_boxed_set_with_adaptive_braces_is_valid(self):
+        issues = self.check("$$\\boxed{\\mathrm{mediana}\\left\\lbrace x_1,x_2\\right\\rbrace}$$\n")
+        self.assertFalse(issues)
+
+    def test_flags_raw_pipe_inside_table_math(self):
+        content = "| Condición | Nota |\n|---|---|\n| $|x|<1$ | intervalo |\n"
+        self.assertIn("table-math", {issue.code for issue in self.check(content)})
 
     def test_finds_missing_relative_image(self):
         issues = self.check("![imagen](no-existe.png)\n")
