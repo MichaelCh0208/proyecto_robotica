@@ -1,4 +1,3 @@
-import ast
 import sys
 import unittest
 from pathlib import Path
@@ -7,37 +6,12 @@ BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
 
 import seguimiento_pasillo_n0_dfs as seguidor
+from seguimiento_pasillo_core import SeguimientoPasilloCore
 
 
 def obtener_metodo_recuperacion():
-    """Extrae el metodo real sin iniciar nodos ROS."""
-    codigo = (BASE / "seguimiento_pasillo_n0_dfs.py").read_text()
-    arbol = ast.parse(codigo)
-
-    for nodo in ast.walk(arbol):
-        if isinstance(nodo, ast.ClassDef) and nodo.name == "Seguimiento":
-            for metodo in nodo.body:
-                if (
-                    isinstance(metodo, ast.FunctionDef)
-                    and metodo.name == "procesar_recuperacion"
-                ):
-                    clase = ast.ClassDef(
-                        name="ControladorPrueba",
-                        bases=[],
-                        keywords=[],
-                        body=[metodo],
-                        decorator_list=[],
-                    )
-                    modulo = ast.fix_missing_locations(
-                        ast.Module(body=[clase], type_ignores=[])
-                    )
-                    entorno = {
-                        "TIEMPO_RECUPERACION": seguidor.TIEMPO_RECUPERACION
-                    }
-                    exec(compile(modulo, "<prueba_recuperacion>", "exec"), entorno)
-                    return entorno["ControladorPrueba"]
-
-    raise AssertionError("No se encontro procesar_recuperacion")
+    """Usa directamente la lógica desacoplada, sin iniciar nodos ROS."""
+    return SeguimientoPasilloCore
 
 
 ControladorPrueba = obtener_metodo_recuperacion()
@@ -45,6 +19,8 @@ ControladorPrueba = obtener_metodo_recuperacion()
 
 class ControladorSimulado(ControladorPrueba):
     def __init__(self):
+        super().__init__(mover=True, reloj=lambda: 100.0,
+                         estimador=lambda _: (None, 'no usado'))
         self.inicio_recuperacion = 100.0
         self.estado = "RECUPERAR_GEOMETRIA"
         self.finalizado = False

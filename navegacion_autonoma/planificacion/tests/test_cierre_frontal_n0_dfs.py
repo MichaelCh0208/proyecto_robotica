@@ -7,30 +7,19 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
 import seguimiento_pasillo_n0_dfs as seguidor
+from seguimiento_pasillo_core import SeguimientoPasilloCore
 
 
 def obtener_metodo_detener():
-    """Extrae el método real para probarlo sin crear nodos ROS."""
-    arbol = ast.parse((BASE / 'seguimiento_pasillo_n0_dfs.py').read_text(encoding='utf-8'))
-    for clase in ast.walk(arbol):
-        if isinstance(clase, ast.ClassDef) and clase.name == 'Seguimiento':
-            metodo = next((m for m in clase.body
-                           if isinstance(m, ast.FunctionDef) and m.name == 'detener'), None)
-            if metodo is not None:
-                modulo = ast.fix_missing_locations(ast.Module(
-                    body=[ast.ClassDef(name='ControladorPrueba', bases=[], keywords=[],
-                                       body=[metodo], decorator_list=[])],
-                    type_ignores=[]))
-                entorno = {}
-                exec(compile(modulo, '<metodo detener>', 'exec'), entorno)
-                return entorno['ControladorPrueba'].detener
-    raise AssertionError('No se encontró Seguimiento.detener')
+    """Usa el método real del motor sin construir un nodo ROS."""
+    return SeguimientoPasilloCore.detener
 
 
-class RobotPrueba:
+class RobotPrueba(SeguimientoPasilloCore):
     detener = obtener_metodo_detener()
 
     def __init__(self):
+        super().__init__(reloj=lambda: 0.0, estimador=lambda _: (None, 'no usado'))
         self.comandos = []
         self.estado = 'SEGUIR_PASILLO'
         self.motivo = ''
@@ -41,12 +30,6 @@ class RobotPrueba:
 
     def comando(self, v=0.0, w=0.0):
         self.comandos.append((v, w))
-
-    def get_logger(self):
-        class Log:
-            def info(self, _):
-                pass
-        return Log()
 
 
 class TestCierreFrontal(unittest.TestCase):
@@ -72,10 +55,10 @@ class TestCierreFrontal(unittest.TestCase):
         self.assertEqual(robot.comandos, [(0.0, 0.0)])
 
     def test_condicion_de_persistencia_se_aplica_en_parada(self):
-        codigo = (BASE / 'seguimiento_pasillo_n0_dfs.py').read_text(encoding='utf-8')
+        codigo = (BASE / 'seguimiento_pasillo_core.py').read_text(encoding='utf-8')
         arbol = ast.parse(codigo)
         metodos = [m for c in ast.walk(arbol)
-                   if isinstance(c, ast.ClassDef) and c.name == 'Seguimiento'
+                   if isinstance(c, ast.ClassDef) and c.name == 'SeguimientoPasilloCore'
                    for m in c.body if isinstance(m, ast.FunctionDef) and m.name == 'paso']
         self.assertEqual(len(metodos), 1)
         bloque = ast.get_source_segment(codigo, metodos[0])

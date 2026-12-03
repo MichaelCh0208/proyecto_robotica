@@ -1,10 +1,4 @@
-"""Prueba aislada de la transición PARADA_CIERRE usando el método real paso().
-
-No inicia ROS, no crea publicadores y no mueve el robot.
-Ejecutar desde la raíz del repositorio mediante unittest discover.
-"""
-import ast
-import math
+"""Regresión de PARADA_CIERRE contra el motor real, sin crear ROS."""
 import sys
 import unittest
 from pathlib import Path
@@ -13,6 +7,7 @@ from types import SimpleNamespace
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
 import seguimiento_pasillo_n0_dfs as controlador
+from seguimiento_pasillo_core import SeguimientoPasilloCore
 
 
 class Reloj:
@@ -26,50 +21,13 @@ class Reloj:
 RELOJ = Reloj()
 
 
-def obtener_controlador_aislado():
-    """Compila los métodos originales paso/detener, sin instanciar un nodo ROS."""
-    fuente = (BASE / 'seguimiento_pasillo_n0_dfs.py').read_text(encoding='utf-8')
-    arbol = ast.parse(fuente)
-    seguimiento = next(
-        n for n in ast.walk(arbol)
-        if isinstance(n, ast.ClassDef) and n.name == 'Seguimiento'
-    )
-    metodos = [
-        m for m in seguimiento.body
-        if isinstance(m, ast.FunctionDef) and m.name in ('paso', 'detener')
-    ]
-    if len(metodos) != 2:
-        raise RuntimeError('No se encontraron los métodos paso y detener')
-    clase = ast.ClassDef(
-        name='SeguimientoAislado', bases=[], keywords=[],
-        body=metodos, decorator_list=[]
-    )
-    modulo = ast.fix_missing_locations(ast.Module(body=[clase], type_ignores=[]))
-    entorno = {
-        'time': RELOJ,
-        'args': SimpleNamespace(max_segundos=20.0, max_avance=0.20, mover=False,
-                                validar_cierre_reposo=False),
-        'MAX_EDAD': controlador.MAX_EDAD,
-        'MUESTRAS': controlador.MUESTRAS,
-        'UMBRAL_PARADA': controlador.UMBRAL_PARADA,
-        'UMBRAL_PERMANENCIA': controlador.UMBRAL_PERMANENCIA,
-        'evaluar_medicion': controlador.evaluar_medicion,
-        'estimar_errores': lambda scan: (scan.lectura, None),
-        'math': math,
-    }
-    exec(compile(modulo, str(BASE / 'seguimiento_pasillo_n0_dfs.py'), 'exec'), entorno)
-    return entorno['SeguimientoAislado'], entorno
-
-
 class TestTransicionCierre(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.Clase, cls.entorno = obtener_controlador_aislado()
-
     def setUp(self):
         RELOJ.ahora = 10.0
-        self.entorno['args'].max_segundos = 20.0
-        self.nodo = self.Clase()
+        self.nodo = SeguimientoPasilloCore(
+            mover=False, max_segundos=20.0, max_avance=.20,
+            reloj=RELOJ.monotonic,
+            estimador=lambda scan: (scan.lectura, None))
         n = self.nodo
         n.estado = 'PARADA_CIERRE'
         n.finalizado = False
@@ -86,23 +44,22 @@ class TestTransicionCierre(unittest.TestCase):
         n.p0 = (0.0, 0.0, 0.0)
         n.odom = SimpleNamespace(twist=SimpleNamespace(twist=SimpleNamespace(
             linear=SimpleNamespace(x=0.0), angular=SimpleNamespace(z=0.0))))
-        n.scan = SimpleNamespace(lectura=(0.003, 0.01, 0.575, 0.40, 0.40))
+        n.scan = SimpleNamespace(lectura=(.003, .01, .575, .40, .40))
         n.pose = lambda: (0.0, 0.0, 0.0)
         n.odometria_segura = lambda pose: None
-        n.publicar_externo = lambda: False
+        n._hay_publicador_externo = lambda: False
         n.comandos = []
         n.comando = lambda v=0.0, w=0.0: n.comandos.append((v, w))
-        n.get_logger = lambda: SimpleNamespace(info=lambda *_: None)
 
     def barrido(self, frente=0.575, lectura_valida=True, v=0.0, w=0.0):
         n = self.nodo
-        RELOJ.ahora += 0.15
+        RELOJ.ahora += .15
         n.tscan = RELOJ.ahora
         n.todom = RELOJ.ahora
         n.seq_scan += 1
         n.seq_odom += 1
         n.scan = SimpleNamespace(lectura=(
-            (0.003, 0.01, frente, 0.40, 0.40) if lectura_valida else None
+            (.003, .01, frente, .40, .40) if lectura_valida else None
         ))
         n.odom.twist.twist.linear.x = v
         n.odom.twist.twist.angular.z = w
@@ -136,7 +93,7 @@ class TestTransicionCierre(unittest.TestCase):
     def test_limite_tiempo_conserva_evidencia(self):
         for _ in range(3):
             self.barrido()
-        RELOJ.ahora = 30.0  # 21 s desde start=9: supera los 20 s
+        RELOJ.ahora = 30.0
         self.nodo.tscan = RELOJ.ahora
         self.nodo.todom = RELOJ.ahora
         self.nodo.paso()

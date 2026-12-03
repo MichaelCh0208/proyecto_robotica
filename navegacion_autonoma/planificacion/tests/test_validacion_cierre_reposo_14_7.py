@@ -1,9 +1,4 @@
-"""Pruebas aisladas del método original paso()/detener() del controlador.
-
-No inicia ROS, no crea publicadores y no mueve el robot.
-"""
-import ast
-import math
+"""Pruebas aisladas de la validación de cierre del motor desacoplado."""
 import sys
 import unittest
 from pathlib import Path
@@ -12,51 +7,27 @@ from types import SimpleNamespace
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
 import seguimiento_pasillo_n0_dfs as controlador
+from seguimiento_pasillo_core import SeguimientoPasilloCore
 
 
 class Reloj:
     ahora = 100.0
+
     def monotonic(self):
         return self.ahora
 
+
 RELOJ = Reloj()
-ARGS = SimpleNamespace(max_segundos=20.0, max_avance=0.20, mover=False,
-                       validar_cierre_reposo=True)
-
-
-def clase_aislada():
-    fuente = (BASE / 'seguimiento_pasillo_n0_dfs.py').read_text(encoding='utf-8')
-    arbol = ast.parse(fuente)
-    clase = next(x for x in ast.walk(arbol)
-                 if isinstance(x, ast.ClassDef) and x.name == 'Seguimiento')
-    metodos = [x for x in clase.body
-               if isinstance(x, ast.FunctionDef) and x.name in ('paso', 'detener')]
-    assert len(metodos) == 2
-    aislada = ast.ClassDef(name='NodoAislado', bases=[], keywords=[],
-                           body=metodos, decorator_list=[])
-    modulo = ast.fix_missing_locations(ast.Module(body=[aislada], type_ignores=[]))
-    entorno = dict(time=RELOJ, args=ARGS, math=math,
-                   MAX_EDAD=controlador.MAX_EDAD,
-                   MUESTRAS=controlador.MUESTRAS,
-                   UMBRAL_PARADA=controlador.UMBRAL_PARADA,
-                   UMBRAL_PERMANENCIA=controlador.UMBRAL_PERMANENCIA,
-                   UMBRAL_REPOSO_V=controlador.UMBRAL_REPOSO_V,
-                   UMBRAL_REPOSO_W=controlador.UMBRAL_REPOSO_W,
-                   evaluar_medicion=controlador.evaluar_medicion,
-                   estimar_errores=lambda s: (s.lectura, None))
-    exec(compile(modulo, str(BASE / 'seguimiento_pasillo_n0_dfs.py'), 'exec'), entorno)
-    return entorno['NodoAislado']
 
 
 class TestValidacionCierreEnReposo(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.Nodo = clase_aislada()
-
     def setUp(self):
         RELOJ.ahora = 100.0
-        n = self.Nodo()
-        n.pub = None
+        self.n = SeguimientoPasilloCore(
+            mover=False, validar_cierre_reposo=True, max_segundos=20.0,
+            max_avance=.20, reloj=RELOJ.monotonic,
+            estimador=lambda scan: (scan.lectura, None))
+        n = self.n
         n.validacion_cierre_iniciada = False
         n.estado = 'ESPERA_SENSORES'
         n.finalizado = False
@@ -78,12 +49,10 @@ class TestValidacionCierreEnReposo(unittest.TestCase):
         n.odom = SimpleNamespace(twist=SimpleNamespace(twist=SimpleNamespace(linear=v, angular=w)))
         n.pose = lambda: (5.18, 0.0, 0.0)
         n.odometria_segura = lambda pose: None
-        n.publicar_externo = lambda: False
+        n._hay_publicador_externo = lambda: False
         n.seguridad_bruta = lambda scan: (True, None)
         n.comandos = []
         n.comando = lambda v=0., w=0.: n.comandos.append((v, w))
-        n.get_logger = lambda: SimpleNamespace(info=lambda *_: None)
-        self.n = n
 
     def nueva_muestra(self, *, frente=.57, v=0., w=0.):
         RELOJ.ahora += .05
@@ -104,7 +73,7 @@ class TestValidacionCierreEnReposo(unittest.TestCase):
         self.assertEqual(self.n.procesado, 1)
         self.assertEqual((self.n.racha_cierre, self.n.reposo), (0, 0))
         self.assertEqual(self.n.comandos, [(0., 0.)])
-        self.n.paso()  # no llegan nuevos mensajes
+        self.n.paso()
         self.assertEqual((self.n.racha_cierre, self.n.reposo), (0, 0))
 
     def test_cinco_muestras_llegan_a_candidato(self):
@@ -129,14 +98,14 @@ class TestValidacionCierreEnReposo(unittest.TestCase):
         self.assertEqual(self.n.estado, 'fallo_seguridad')
 
     def test_publicador_externo_aborta(self):
-        self.n.publicar_externo = lambda: True
+        self.n._hay_publicador_externo = lambda: True
         self.n.paso()
         self.assertEqual(self.n.estado, 'fallo_seguridad')
 
     def test_movimiento_durante_cierre_no_confirma(self):
         self.n.paso()
         self.nueva_muestra(v=.01)
-        self.assertEqual(self.n.racha_cierre, 1)  # el barrido puede ser válido
+        self.assertEqual(self.n.racha_cierre, 1)
         self.assertEqual(self.n.reposo, 0)
         self.assertFalse(self.n.finalizado)
 
@@ -144,7 +113,7 @@ class TestValidacionCierreEnReposo(unittest.TestCase):
         fuente = (BASE / 'seguimiento_pasillo_n0_dfs.py').read_text(encoding='utf-8')
         self.assertIn("g.add_argument('--validar-cierre-reposo'", fuente)
         self.assertIn('p.add_mutually_exclusive_group()', fuente)
-        self.assertIn("if args.mover else None", fuente)
+        self.assertIn('if args.mover else None', fuente)
 
 
 if __name__ == '__main__':
