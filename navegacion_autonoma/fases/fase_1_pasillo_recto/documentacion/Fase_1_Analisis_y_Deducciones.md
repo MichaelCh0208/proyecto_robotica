@@ -119,7 +119,7 @@ La implementación combinó dos niveles:
 2. **Mediana temporal:** para el error lateral, el error angular y la distancia frontal se guardan los cinco últimos barridos y se utiliza su mediana.
 
 $$
-\boxed{\widetilde z(t)=\mathrm{mediana}\{z(t),z(t-1),\ldots,z(t-4)\}.}
+\boxed{\widetilde z(t)=\mathrm{mediana}\left\lbrace z(t),z(t-1),\ldots,z(t-4)\right\rbrace.}
 $$
 
 El segundo filtrado reduce fluctuaciones, pero introduce un compromiso: el resultado puede reaccionar con más demora frente a cambios reales. Por ello las comprobaciones de emergencia emplean también datos recientes del barrido actual, sin confiar exclusivamente en la mediana temporal.

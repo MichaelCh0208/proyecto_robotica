@@ -20,6 +20,7 @@ BACKUP_SUFFIXES = ("~", ".bak", ".backup", ".orig", ".old", ".tmp")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 MATH_RE = re.compile(r"\$\$(.*?)\$\$|(?<!\\)\$(?!\$)(.*?)(?<!\\)\$|\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
 UNSUPPORTED_MATH_MACRO_RE = re.compile(r"\\(tag\*?|operatorname|label|eqref|ref)(?=\s*\{|\b)")
+LEFT_RIGHT_RE = re.compile(r"\\(left|right)\s*(\\[A-Za-z]+|[(){}\[\].|])")
 
 
 @dataclass
@@ -181,6 +182,66 @@ def validate_file(path: Path, root: Path = ROOT) -> list[Issue]:
             issues.append(Issue("ERROR", "latex-macro", path,
                                 _line_at(active, formula_start + macro_match.start()),
                                 f"Macro matemática que puede deformarse en GitHub: {macro}", suggestion))
+
+        # Markdown can consume backslashes before punctuation such as { and }.
+        # Within math, recommend named delimiter commands that survive Markdown.
+        for visible_brace in re.finditer(r"(?<!\\)\\[{}]", formula):
+            issues.append(Issue("ERROR", "markdown-latex-escape", path,
+                                _line_at(active, formula_start + visible_brace.start()),
+                                "Llave visible escapada con \\{ o \\}; Markdown puede consumir la barra",
+                                r"usar \lbrace/\rbrace, o \left\lbrace/\right\rbrace para tamaño adaptable"))
+
+        # Validate explicit adaptive delimiters as typed pairs (for example,
+        # \left\lbrace ... \right\rbrace), not merely equal command counts.
+        expected_right = {
+            "(": ")", "[": "]", "{": "}", ".": ".", "|": "|",
+            r"\lbrace": r"\rbrace", r"\lvert": r"\rvert", r"\lVert": r"\rVert",
+            r"\{": r"\}", r"\Vert": r"\Vert",
+        }
+        delimiter_stack: list[tuple[str, int]] = []
+        for delimiter in LEFT_RIGHT_RE.finditer(formula):
+            action, token = delimiter.groups()
+            if action == "left":
+                delimiter_stack.append((expected_right.get(token, token), delimiter.start()))
+            elif not delimiter_stack:
+                issues.append(Issue("ERROR", "latex-left-right", path,
+                                    _line_at(active, formula_start + delimiter.start()),
+                                    r"\right sin un \left correspondiente",
+                                    "emparejar delimitadores del mismo tipo"))
+            else:
+                expected, _ = delimiter_stack.pop()
+                if token != expected:
+                    issues.append(Issue("ERROR", "latex-left-right", path,
+                                        _line_at(active, formula_start + delimiter.start()),
+                                        rf"Delimitador \right{token} no corresponde a \left{expected}",
+                                        "usar el mismo tipo de apertura y cierre"))
+        for _, opening in delimiter_stack:
+            issues.append(Issue("ERROR", "latex-left-right", path,
+                                _line_at(active, formula_start + opening),
+                                r"\left sin un \right correspondiente",
+                                "emparejar delimitadores del mismo tipo"))
+
+        # Check named visible braces not already paired by left/right.
+        brace_stack: list[int] = []
+        for brace in re.finditer(r"\\(lbrace|rbrace)\b", formula):
+            before = formula[max(0, brace.start() - 8):brace.start()]
+            if before.endswith(r"\left") or before.endswith(r"\right"):
+                continue
+            if brace.group(1) == "lbrace":
+                brace_stack.append(brace.start())
+            elif not brace_stack:
+                issues.append(Issue("ERROR", "latex-brace-delimiter", path,
+                                    _line_at(active, formula_start + brace.start()),
+                                    r"\rbrace sin \lbrace correspondiente",
+                                    "emparejar los delimitadores visibles de conjunto"))
+            else:
+                brace_stack.pop()
+        for opening in brace_stack:
+            issues.append(Issue("ERROR", "latex-brace-delimiter", path,
+                                _line_at(active, formula_start + opening),
+                                r"\lbrace sin \rbrace correspondiente",
+                                "emparejar los delimitadores visibles de conjunto"))
+
         balance = 0
         for char_index, char in enumerate(formula):
             if char in "{}" and (char_index == 0 or formula[char_index - 1] != "\\"):
@@ -215,6 +276,18 @@ def validate_file(path: Path, root: Path = ROOT) -> list[Issue]:
         # that would add an unintended Markdown column without flagging normal prose.
         pipes = len(re.findall(r"(?<!\\)\|", line))
         if re.match(r"^\s*\|", line) and pipes:
+            if "$$" in line:
+                issues.append(Issue("WARNING", "table-math", path, i,
+                                    "Bloque matemático $$ dentro de una fila de tabla",
+                                    "usar una expresión inline completa o mover la ecuación fuera de la tabla"))
+            for formula_match in MATH_RE.finditer(line):
+                formula_group = next(index for index, value in enumerate(formula_match.groups(), 1)
+                                     if value is not None)
+                if "|" in formula_match.group(formula_group):
+                    issues.append(Issue("WARNING", "table-math", path, i,
+                                        "Barra vertical literal dentro de matemáticas puede dividir columnas",
+                                        r"usar \lvert/\rvert o \mid"))
+                    break
             if re.search(r"^\s*\|\s*:?-{3,}", line):
                 expected_table_pipes = pipes
             elif expected_table_pipes is not None and pipes != expected_table_pipes:
