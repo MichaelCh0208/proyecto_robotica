@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "tipo": "reserva_s_n0",
+  "sesion_odom": "laberinto-003",
+  "huella_inicio_sha256": "ed0f0380c076b7b4fa4157da12932ba910a23ce3f63759b6034f50464fa241b8",
+  "instante_reserva_monotonico": 46518.294140399,
+  "plazo_maniobra_s": 360.0,
+  "id_maniobra": "dfs-000001",
+  "origen": "S",
+  "salida": "frente",
+  "destino": "N0",
+  "estado": "pendiente",
+  "advertencia": "NO reiniciar Gazebo, odometría, ROS ni reutilizar esta reserva."
+}

@@ -1,0 +1,47 @@
+{
+  "tipo": "diagnostico_pasivo_cierre_geometrico",
+  "sesion_referencial": "laberinto-005",
+  "estado": "cierre_geometrico_visible_candidato",
+  "barridos_procesados": 5,
+  "racha_valida": 5,
+  "requeridos": 5,
+  "ultima_evaluacion": {
+    "valido": true,
+    "razon": "geometria_visible_compatible",
+    "frente_m": 0.5663048326969147,
+    "lados": {
+      "izquierda": {
+        "compatible_lateral": 49,
+        "compatible_frontal": 11,
+        "abertura_candidata": 0,
+        "indeterminado": 0,
+        "total": 60,
+        "pared_m": 0.404174,
+        "compatible_total": 60
+      },
+      "derecha": {
+        "compatible_lateral": 50,
+        "compatible_frontal": 10,
+        "abertura_candidata": 0,
+        "indeterminado": 0,
+        "total": 60,
+        "pared_m": 0.39425,
+        "compatible_total": 60
+      }
+    }
+  },
+  "rechazos": {},
+  "pose_inicio_xy": [
+    5.181788787358107,
+    -0.0030975641446807554
+  ],
+  "pose_final_xy": [
+    5.181788787358107,
+    -0.0030975641446807554
+  ],
+  "publica_cmd_vel": false,
+  "autoriza_movimiento": false,
+  "registra_nodo_dfs": false,
+  "registra_arista_dfs": false,
+  "advertencia": "Solo confirma la geometria VISIBLE de los sectores evaluados; no prueba ausencia global de aberturas ni valida llegada DFS."
+}

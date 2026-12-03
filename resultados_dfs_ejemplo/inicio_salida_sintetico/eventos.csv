@@ -1,0 +1,13 @@
+numero,tiempo_s,tipo,nodo,origen,destino,id_maniobra,decision,salida,x,y,detalle
+1,0.0,nodo_nuevo_registrado,S,,,,,,0.0,0.0,entrada de la sesión
+2,1.0,decision_dfs,S,,,dfs-000001,explorar,frente,,,
+3,1.0,maniobra_iniciada,,S,,dfs-000001,explorar,frente,,,Orden pendiente de ejecución externa
+4,2.0,nodo_nuevo_registrado,N0,,,,,,2.0,0.0,
+5,2.0,llegada_confirmada_controlador,,,N0,dfs-000001,,,,,
+6,2.0,llegada_registrada_dfs,,S,N0,dfs-000001,explorar,frente,,,
+7,3.0,decision_dfs,N0,,,dfs-000002,explorar,frente,,,
+8,3.0,maniobra_iniciada,,N0,,dfs-000002,explorar,frente,,,Orden pendiente de ejecución externa
+9,4.0,nodo_nuevo_registrado,G,,,,,,3.0,0.0,salida verificada: verificacion_sintetica
+10,4.0,llegada_confirmada_controlador,,,G,dfs-000002,,,,,
+11,4.0,llegada_registrada_dfs,,N0,G,dfs-000002,explorar,frente,,,
+12,4.0,exploracion_finalizada,G,,,,,,,,Objetivo G confirmado; detener exploración

@@ -1,0 +1,2095 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="laberinto">
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <direction>-0.5 0.3 -1</direction>
+    </light>
+    <model name="suelo">
+      <static>true</static>
+      <link name="link">
+        <collision name="suelo_collision">
+          <pose>6.6 6.6 -0.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>16.2 16.2 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="suelo_visual">
+          <pose>6.6 6.6 -0.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>16.2 16.2 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.7 0.7 0.7 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="laberinto">
+      <static>true</static>
+      <link name="estructura">
+        <collision name="pared_0000_collision">
+          <pose>6.6 13.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>13.2 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0000_visual">
+          <pose>6.6 13.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>13.2 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0001_collision">
+          <pose>0.1 10 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 6 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0001_visual">
+          <pose>0.1 10 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 6 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0002_collision">
+          <pose>2.1 10.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 5 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0002_visual">
+          <pose>2.1 10.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 5 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0003_collision">
+          <pose>4.1 11 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 4 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0003_visual">
+          <pose>4.1 11 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 4 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0004_collision">
+          <pose>11.1 12 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0004_visual">
+          <pose>11.1 12 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0005_collision">
+          <pose>13.1 6.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 13 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0005_visual">
+          <pose>13.1 6.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 13 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0006_collision">
+          <pose>0.7 12.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0006_visual">
+          <pose>0.7 12.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0007_collision">
+          <pose>3.1 11.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0007_visual">
+          <pose>3.1 11.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0008_collision">
+          <pose>6.1 12.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.2 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0008_visual">
+          <pose>6.1 12.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.2 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0009_collision">
+          <pose>8.1 10.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 3.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0009_visual">
+          <pose>8.1 10.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 3.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0010_collision">
+          <pose>9.2 12.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0010_visual">
+          <pose>9.2 12.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0011_collision">
+          <pose>12.1 11.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0011_visual">
+          <pose>12.1 11.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0012_collision">
+          <pose>1.1 10.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 3 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0012_visual">
+          <pose>1.1 10.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 3 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0013_collision">
+          <pose>7.1 11.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0013_visual">
+          <pose>7.1 11.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0014_collision">
+          <pose>10.1 11.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0014_visual">
+          <pose>10.1 11.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0015_collision">
+          <pose>4.7 11.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0015_visual">
+          <pose>4.7 11.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0016_collision">
+          <pose>6.1 10.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0016_visual">
+          <pose>6.1 10.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0017_collision">
+          <pose>6.6 11.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0017_visual">
+          <pose>6.6 11.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0018_collision">
+          <pose>9.1 10.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0018_visual">
+          <pose>9.1 10.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0019_collision">
+          <pose>10.6 11.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0019_visual">
+          <pose>10.6 11.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0020_collision">
+          <pose>2.6 10.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0020_visual">
+          <pose>2.6 10.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0021_collision">
+          <pose>5.5 10.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0021_visual">
+          <pose>5.5 10.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0022_collision">
+          <pose>7.5 10.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0022_visual">
+          <pose>7.5 10.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0023_collision">
+          <pose>10.6 10.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0023_visual">
+          <pose>10.6 10.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0024_collision">
+          <pose>11.1 8.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 3 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0024_visual">
+          <pose>11.1 8.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 3 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0025_collision">
+          <pose>3.5 9.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0025_visual">
+          <pose>3.5 9.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0026_collision">
+          <pose>4.7 9.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0026_visual">
+          <pose>4.7 9.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0027_collision">
+          <pose>6.7 9.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0027_visual">
+          <pose>6.7 9.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0028_collision">
+          <pose>9.2 9.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0028_visual">
+          <pose>9.2 9.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0029_collision">
+          <pose>12.1 8.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0029_visual">
+          <pose>12.1 8.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0030_collision">
+          <pose>5.1 8.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0030_visual">
+          <pose>5.1 8.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0031_collision">
+          <pose>7.1 8 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0031_visual">
+          <pose>7.1 8 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0032_collision">
+          <pose>9.1 8 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0032_visual">
+          <pose>9.1 8 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0033_collision">
+          <pose>1.1 7.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0033_visual">
+          <pose>1.1 7.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0034_collision">
+          <pose>1.6 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0034_visual">
+          <pose>1.6 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0035_collision">
+          <pose>2.7 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0035_visual">
+          <pose>2.7 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0036_collision">
+          <pose>4.5 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0036_visual">
+          <pose>4.5 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0037_collision">
+          <pose>5.7 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0037_visual">
+          <pose>5.7 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0038_collision">
+          <pose>8.5 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0038_visual">
+          <pose>8.5 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0039_collision">
+          <pose>10.5 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0039_visual">
+          <pose>10.5 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0040_collision">
+          <pose>12.6 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0040_visual">
+          <pose>12.6 8.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0041_collision">
+          <pose>3.1 6.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 3 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0041_visual">
+          <pose>3.1 6.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 3 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0042_collision">
+          <pose>2.1 6.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0042_visual">
+          <pose>2.1 6.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0043_collision">
+          <pose>5.1 7.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.2 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0043_visual">
+          <pose>5.1 7.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.2 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0044_collision">
+          <pose>7.7 7.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0044_visual">
+          <pose>7.7 7.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0045_collision">
+          <pose>10.1 6.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0045_visual">
+          <pose>10.1 6.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0046_collision">
+          <pose>10.6 7.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0046_visual">
+          <pose>10.6 7.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0047_collision">
+          <pose>11.7 7.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0047_visual">
+          <pose>11.7 7.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0048_collision">
+          <pose>4.1 6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0048_visual">
+          <pose>4.1 6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0049_collision">
+          <pose>6.1 6.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0049_visual">
+          <pose>6.1 6.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0050_collision">
+          <pose>8.1 5.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 3 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0050_visual">
+          <pose>8.1 5.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 3 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0051_collision">
+          <pose>12.1 6.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0051_visual">
+          <pose>12.1 6.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0052_collision">
+          <pose>0.1 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 6.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0052_visual">
+          <pose>0.1 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 6.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0053_collision">
+          <pose>1.1 6.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0053_visual">
+          <pose>1.1 6.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0054_collision">
+          <pose>5.1 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0054_visual">
+          <pose>5.1 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0055_collision">
+          <pose>7.1 6.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0055_visual">
+          <pose>7.1 6.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0056_collision">
+          <pose>9.1 5.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0056_visual">
+          <pose>9.1 5.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0057_collision">
+          <pose>9.6 6.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0057_visual">
+          <pose>9.6 6.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0058_collision">
+          <pose>11.1 5.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0058_visual">
+          <pose>11.1 5.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0059_collision">
+          <pose>1.1 5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0059_visual">
+          <pose>1.1 5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0060_collision">
+          <pose>2.1 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 4.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0060_visual">
+          <pose>2.1 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 4.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0061_collision">
+          <pose>2.6 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0061_visual">
+          <pose>2.6 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0062_collision">
+          <pose>3.6 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0062_visual">
+          <pose>3.6 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0063_collision">
+          <pose>6.2 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0063_visual">
+          <pose>6.2 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0064_collision">
+          <pose>8.6 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0064_visual">
+          <pose>8.6 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0065_collision">
+          <pose>10.1 4.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0065_visual">
+          <pose>10.1 4.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0066_collision">
+          <pose>10.6 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0066_visual">
+          <pose>10.6 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0067_collision">
+          <pose>11.7 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0067_visual">
+          <pose>11.7 5.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0068_collision">
+          <pose>6.1 4.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0068_visual">
+          <pose>6.1 4.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0069_collision">
+          <pose>12.1 4.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0069_visual">
+          <pose>12.1 4.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0070_collision">
+          <pose>3.1 3.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0070_visual">
+          <pose>3.1 3.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0071_collision">
+          <pose>4.1 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0071_visual">
+          <pose>4.1 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0072_collision">
+          <pose>4.6 4.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0072_visual">
+          <pose>4.6 4.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0073_collision">
+          <pose>7.1 3.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0073_visual">
+          <pose>7.1 3.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0074_collision">
+          <pose>7.6 4.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0074_visual">
+          <pose>7.6 4.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0075_collision">
+          <pose>9.5 4.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0075_visual">
+          <pose>9.5 4.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0076_collision">
+          <pose>11.1 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0076_visual">
+          <pose>11.1 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0077_collision">
+          <pose>12.6 4.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0077_visual">
+          <pose>12.6 4.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0078_collision">
+          <pose>1.5 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0078_visual">
+          <pose>1.5 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0079_collision">
+          <pose>2.6 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0079_visual">
+          <pose>2.6 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0080_collision">
+          <pose>6 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0080_visual">
+          <pose>6 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0081_collision">
+          <pose>9.1 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0081_visual">
+          <pose>9.1 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0082_collision">
+          <pose>11.7 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0082_visual">
+          <pose>11.7 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0083_collision">
+          <pose>6.1 2.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0083_visual">
+          <pose>6.1 2.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0084_collision">
+          <pose>8.1 2.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0084_visual">
+          <pose>8.1 2.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0085_collision">
+          <pose>0.7 2.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0085_visual">
+          <pose>0.7 2.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0086_collision">
+          <pose>3.5 2.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0086_visual">
+          <pose>3.5 2.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0087_collision">
+          <pose>4.7 2.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0087_visual">
+          <pose>4.7 2.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0088_collision">
+          <pose>7.1 1.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0088_visual">
+          <pose>7.1 1.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0089_collision">
+          <pose>9.6 2.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0089_visual">
+          <pose>9.6 2.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.2 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0090_collision">
+          <pose>12.1 1.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0090_visual">
+          <pose>12.1 1.6 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0091_collision">
+          <pose>1.1 1.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0091_visual">
+          <pose>1.1 1.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0092_collision">
+          <pose>5.1 1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0092_visual">
+          <pose>5.1 1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0093_collision">
+          <pose>9.1 1.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0093_visual">
+          <pose>9.1 1.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0094_collision">
+          <pose>10.1 1.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0094_visual">
+          <pose>10.1 1.5 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0095_collision">
+          <pose>3.2 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0095_visual">
+          <pose>3.2 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0096_collision">
+          <pose>6.1 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0096_visual">
+          <pose>6.1 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0097_collision">
+          <pose>8.1 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0097_visual">
+          <pose>8.1 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0098_collision">
+          <pose>11.1 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0098_visual">
+          <pose>11.1 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0099_collision">
+          <pose>2.6 0.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0099_visual">
+          <pose>2.6 0.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0100_collision">
+          <pose>8.2 0.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0100_visual">
+          <pose>8.2 0.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0101_collision">
+          <pose>12.5 0.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0101_visual">
+          <pose>12.5 0.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <include>
+      <uri>model://turtlebot3_burger</uri>
+      <name>burger</name>
+      <pose>-0.5 6.6 0.01 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

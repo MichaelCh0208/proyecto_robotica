@@ -1,0 +1,11 @@
+{
+  "tipo": "salida_frontal_n0_acotada",
+  "sesion_odom": "laberinto-005",
+  "estado": "paredes_recuperadas",
+  "avance_m": 0.5277,
+  "barridos_consecutivos": 5,
+  "movimiento_real": true,
+  "registra_nodo_dfs": false,
+  "registra_arista_dfs": false,
+  "motivo": "Dos paredes estables y reposo; detener aqui; N1 NO registrado"
+}

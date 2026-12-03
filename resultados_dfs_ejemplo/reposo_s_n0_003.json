@@ -1,0 +1,16 @@
+{
+  "id_maniobra": "ID_RESERVADO",
+  "estado": "incompleto",
+  "evento_controlador_completado": false,
+  "muestras_reposo": 0,
+  "centro_geometrico_validado": false,
+  "nodo_dfs_registrado": false,
+  "motivo": "Interrumpido o excedió el tiempo antes de validar reposo",
+  "pose_odom": {
+    "x": -6.271933265437401e-17,
+    "y": 1.1169710762959842e-26,
+    "yaw": 9.158533141264091e-17,
+    "velocidad_lineal": -4.946622025900047e-20,
+    "velocidad_angular": 6.489155067052104e-19
+  }
+}

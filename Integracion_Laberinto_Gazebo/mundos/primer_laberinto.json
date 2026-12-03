@@ -1,0 +1,39 @@
+{
+  "matriz_shape": [
+    7,
+    7
+  ],
+  "entrada": [
+    5,
+    0
+  ],
+  "salida": [
+    1,
+    6
+  ],
+  "entrada_xy": [
+    0.1,
+    0.6000000000000001
+  ],
+  "salida_xy": [
+    3.1,
+    2.6
+  ],
+  "pose_robot": [
+    -0.5,
+    0.6000000000000001,
+    0.01,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "ancho_m": 3.2,
+  "alto_m": 3.2,
+  "celdas_pared": 30,
+  "cajas": 7,
+  "geometria": {
+    "ancho_pasillo": 0.8,
+    "grosor_pared": 0.2,
+    "altura_pared": 0.4
+  }
+}

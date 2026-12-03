@@ -1,0 +1,26 @@
+{
+  "tipo": "previsualizacion_decision_n0",
+  "sesion_odom": "laberinto-004",
+  "conexion_previa": "dfs-000001",
+  "origen": "N0",
+  "salida_regreso": "atras",
+  "salidas_confirmadas": [
+    "frente",
+    "izquierda",
+    "atras",
+    "derecha"
+  ],
+  "salidas_exploradas": [
+    "atras"
+  ],
+  "decision": {
+    "tipo": "explorar",
+    "salida": "frente",
+    "giro_relativo_grados": 0.0,
+    "rumbo_odom_llegada_rad": 0.0020747041263396993,
+    "rumbo_objetivo_teorico_rad": 0.0020747041263396993
+  },
+  "propuesta_solo_referencia": "dfs-000002",
+  "autoriza_movimiento": false,
+  "advertencia": "Vista previa offline, no es reserva vigente ni evidencia de giro. La siguiente maniobra requiere orquestación persistente, prechecks y confirmaciones ROS."
+}

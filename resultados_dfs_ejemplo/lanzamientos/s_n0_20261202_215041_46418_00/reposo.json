@@ -1,0 +1,16 @@
+{
+  "id_maniobra": "dfs-000001",
+  "estado": "reposo_validado",
+  "evento_controlador_completado": true,
+  "muestras_reposo": 5,
+  "centro_geometrico_validado": false,
+  "nodo_dfs_registrado": false,
+  "motivo": "Completada recibida; comprobando reposo odométrico",
+  "pose_odom": {
+    "x": 2.0912023925190173,
+    "y": 0.000891972694188309,
+    "yaw": 0.0020747041263396993,
+    "velocidad_lineal": 0.0,
+    "velocidad_angular": 0.0
+  }
+}

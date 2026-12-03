@@ -1,0 +1,16 @@
+{
+  "id_maniobra": "prueba-sync-002",
+  "estado": "fallida",
+  "evento_controlador_completado": false,
+  "muestras_reposo": 0,
+  "centro_geometrico_validado": false,
+  "nodo_dfs_registrado": false,
+  "motivo": "El controlador informó fallo: PARADA DE SEGURIDAD: Interrupción por usuario",
+  "pose_odom": {
+    "x": -6.271844202994241e-17,
+    "y": 1.1169710763041285e-26,
+    "yaw": 9.160511295512799e-17,
+    "velocidad_lineal": -1.938058295927169e-21,
+    "velocidad_angular": -6.77784701700024e-20
+  }
+}

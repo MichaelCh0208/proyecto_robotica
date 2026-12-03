@@ -1,0 +1,42 @@
+{
+  "id_maniobra": "dfs-000001",
+  "eventos": [
+    {
+      "id_maniobra": "dfs-000001",
+      "evento": "iniciada",
+      "estado_controlador": "ESPERA",
+      "instante_monotonico": 49225.201523814,
+      "detalle": "Inicio del controlador de aproximación, sin confirmación DFS"
+    },
+    {
+      "id_maniobra": "dfs-000001",
+      "evento": "estado",
+      "estado_controlador": "BUSCAR_CRUCE",
+      "instante_monotonico": 49226.239896783,
+      "detalle": "Cinco observaciones de ancho confirmadas"
+    },
+    {
+      "id_maniobra": "dfs-000001",
+      "evento": "estado",
+      "estado_controlador": "APROXIMAR",
+      "instante_monotonico": 49253.638392392,
+      "detalle": "Centro=2.116 odom; faltante=1.038 m; bordes=(1.717,1.716); M=0.798"
+    },
+    {
+      "id_maniobra": "dfs-000001",
+      "evento": "estado",
+      "estado_controlador": "PARADA_CENTRO",
+      "instante_monotonico": 49309.339437418,
+      "detalle": "Faltante odométrico=0.025 m"
+    },
+    {
+      "id_maniobra": "dfs-000001",
+      "evento": "completada",
+      "estado_controlador": "PARADA_CENTRO",
+      "instante_monotonico": 49310.190192276,
+      "detalle": "ENSAYO TERMINADO: Centro estimado alcanzado; restante=0.025 m; desvío lateral odométrico=0.001 m. SIN GIRO."
+    }
+  ],
+  "estado_captura": "geometria_fase4_confirmada",
+  "motivo": "Transición APROXIMAR válida: fase 4 confirmó bordes y continuidad frontal; falta reposo independiente"
+}

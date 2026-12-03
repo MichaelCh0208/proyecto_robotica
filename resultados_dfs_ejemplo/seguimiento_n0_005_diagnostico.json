@@ -1,0 +1,23 @@
+{
+  "tipo": "seguimiento_pasillo_desde_n0",
+  "sesion_referencial": "laberinto-005",
+  "estado": "fallo_seguridad",
+  "motivo": "Error lateral/angular LiDAR excesivo",
+  "movimiento_real": false,
+  "odometria_inicio": [
+    2.6185428658379646,
+    -0.004783659794055929,
+    -0.003919756931755614
+  ],
+  "odometria_final": [
+    2.6185428658379646,
+    -0.004783659794055929,
+    -0.003919756931755614
+  ],
+  "ultima_evaluacion": null,
+  "racha_cierre": 0,
+  "muestras_reposo": 0,
+  "registra_nodo_dfs": false,
+  "registra_arista_dfs": false,
+  "advertencia": "Cierre frontal candidato NO equivale a callejon sin salida validado."
+}

@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="laberinto">
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <direction>-0.5 0.3 -1</direction>
+    </light>
+    <model name="suelo">
+      <static>true</static>
+      <link name="link">
+        <collision name="suelo_collision">
+          <pose>1.6 1.6 -0.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.2 6.2 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="suelo_visual">
+          <pose>1.6 1.6 -0.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>6.2 6.2 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.7 0.7 0.7 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="laberinto">
+      <static>true</static>
+      <link name="estructura">
+        <collision name="pared_0000_collision">
+          <pose>1.6 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.2 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0000_visual">
+          <pose>1.6 3.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.2 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0001_collision">
+          <pose>0.1 2 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0001_visual">
+          <pose>0.1 2 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0002_collision">
+          <pose>1.1 2 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0002_visual">
+          <pose>1.1 2 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0003_collision">
+          <pose>2.1 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0003_visual">
+          <pose>2.1 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0004_collision">
+          <pose>3.1 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0004_visual">
+          <pose>3.1 1.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 2.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0005_collision">
+          <pose>1 0.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0005_visual">
+          <pose>1 0.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pared_0006_collision">
+          <pose>2.6 0.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pared_0006_visual">
+          <pose>2.6 0.1 0.2 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.2 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.4 0.52 1</ambient>
+            <diffuse>0.35 0.4 0.52 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <include>
+      <uri>model://turtlebot3_burger</uri>
+      <name>burger</name>
+      <pose>-0.5 0.6 0.01 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

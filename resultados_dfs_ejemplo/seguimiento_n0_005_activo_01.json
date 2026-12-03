@@ -1,0 +1,29 @@
+{
+  "tipo": "seguimiento_pasillo_desde_n0",
+  "sesion_referencial": "laberinto-005",
+  "estado": "fallo_seguridad",
+  "motivo": "Geometria lateral no verificable: segmentos incompatibles o lecturas incompletas",
+  "movimiento_real": true,
+  "odometria_inicio": [
+    2.6185428658379646,
+    -0.004783659794055929,
+    -0.003919756931755614
+  ],
+  "odometria_final": [
+    2.786256577411508,
+    -0.005441060144299586,
+    -0.00391975693173896
+  ],
+  "ultima_evaluacion": {
+    "avance_m": 0.1612649999994201,
+    "deriva_m": 1.2048099063549644e-13,
+    "ey_m": 0.004227593541145325,
+    "et_rad": -0.018764296250803378,
+    "frontal_m": 2.9728105068206787
+  },
+  "racha_cierre": 0,
+  "muestras_reposo": 0,
+  "registra_nodo_dfs": false,
+  "registra_arista_dfs": false,
+  "advertencia": "Cierre frontal candidato NO equivale a callejon sin salida validado."
+}

@@ -1,0 +1,82 @@
+{
+  "tipo": "seguimiento_pasillo_desde_n0",
+  "sesion_referencial": "laberinto-005",
+  "estado": "limite_avance",
+  "motivo": "Avance acotado completado",
+  "movimiento_real": true,
+  "odometria_inicio": [
+    4.089061679603051,
+    -0.009046778513488115,
+    0.014752197506018305
+  ],
+  "odometria_final": [
+    4.386449316830414,
+    -0.004659339072860954,
+    0.014752197505968343
+  ],
+  "ultima_evaluacion": {
+    "avance_m": 0.2910600000002809,
+    "deriva_m": 2.004663796073558e-13,
+    "ey_m": 0.001467585563659668,
+    "et_rad": 0.015989071335188197,
+    "frontal_m": 1.372209072113037
+  },
+  "ultimo_rechazo_geometrico": "pared_izquierda_residuo_excesivo",
+  "conteo_rechazos_geometricos": {
+    "desacuerdo_angular_paredes": 6,
+    "pared_izquierda_residuo_excesivo": 2
+  },
+  "recuperaciones": 5,
+  "eventos_recuperacion": [
+    {
+      "evento": "inicio",
+      "motivo": "desacuerdo_angular_paredes",
+      "tiempo_desde_inicio_s": 6.599
+    },
+    {
+      "evento": "recuperada",
+      "tiempo_desde_inicio_s": 7.6
+    },
+    {
+      "evento": "inicio",
+      "motivo": "desacuerdo_angular_paredes",
+      "tiempo_desde_inicio_s": 8.6
+    },
+    {
+      "evento": "recuperada",
+      "tiempo_desde_inicio_s": 10.0
+    },
+    {
+      "evento": "inicio",
+      "motivo": "desacuerdo_angular_paredes",
+      "tiempo_desde_inicio_s": 10.4
+    },
+    {
+      "evento": "recuperada",
+      "tiempo_desde_inicio_s": 11.4
+    },
+    {
+      "evento": "inicio",
+      "motivo": "desacuerdo_angular_paredes",
+      "tiempo_desde_inicio_s": 12.001
+    },
+    {
+      "evento": "recuperada",
+      "tiempo_desde_inicio_s": 13.602
+    },
+    {
+      "evento": "inicio",
+      "motivo": "desacuerdo_angular_paredes",
+      "tiempo_desde_inicio_s": 15.003
+    },
+    {
+      "evento": "recuperada",
+      "tiempo_desde_inicio_s": 16.202
+    }
+  ],
+  "racha_cierre": 0,
+  "muestras_reposo": 0,
+  "registra_nodo_dfs": false,
+  "registra_arista_dfs": false,
+  "advertencia": "Cierre frontal candidato NO equivale a callejon sin salida validado."
+}

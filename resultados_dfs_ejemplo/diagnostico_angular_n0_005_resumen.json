@@ -1,0 +1,15 @@
+{
+  "tipo": "diagnostico_desacuerdo_angular_n0_dfs",
+  "movimiento_autorizado": false,
+  "barridos": 99,
+  "validos": 99,
+  "rechazados": 0,
+  "motivos": {
+    "valida": 99
+  },
+  "max_desacuerdo_grados": 4.585,
+  "umbral_desacuerdo_grados": 5.0,
+  "ejemplos_rechazo": [],
+  "csv": "resultados_dfs_ejemplo/diagnostico_angular_n0_005.csv",
+  "advertencia": "Es un diagnóstico de LiDAR: no modifica ni valida decisiones DFS ni autoriza movimiento."
+}

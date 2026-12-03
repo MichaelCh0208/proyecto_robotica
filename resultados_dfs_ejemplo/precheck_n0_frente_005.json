@@ -1,0 +1,13 @@
+{
+  "estado": "precheck_pasivo_correcto",
+  "sesion_odom": "laberinto-005",
+  "nodo": "N0",
+  "salida": "frente",
+  "distancia_centro_max_m": 0.02514,
+  "error_rumbo_max_grados": 0.0,
+  "distancia_frontal_min_m": 2.0231,
+  "barridos_validos": 5,
+  "muestras_odom_validas": 5,
+  "autoriza_movimiento": false,
+  "advertencia": "Verificación local pasiva: no constituye reserva ni permiso para mover el robot."
+}

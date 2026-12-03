@@ -1,0 +1,2 @@
+numero,tiempo_s,tipo,nodo,origen,destino,id_maniobra,decision,salida,x,y,detalle
+1,43224.471344437,nodo_nuevo_registrado,N0,,,,,,2.115002142339411,-0.0003828656824044164,raiz

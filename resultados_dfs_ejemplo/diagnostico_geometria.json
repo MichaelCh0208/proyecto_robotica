@@ -1,0 +1,6 @@
+{
+  "id_maniobra": "prueba-comunicacion-001",
+  "eventos": [],
+  "estado_captura": "incompleto",
+  "motivo": "Tiempo excedido sin evento terminal"
+}

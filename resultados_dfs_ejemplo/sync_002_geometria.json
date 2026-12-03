@@ -1,0 +1,28 @@
+{
+  "id_maniobra": "prueba-sync-002",
+  "eventos": [
+    {
+      "id_maniobra": "prueba-sync-002",
+      "evento": "iniciada",
+      "estado_controlador": "ESPERA",
+      "instante_monotonico": 46273.262732675,
+      "detalle": "Inicio del controlador de aproximación, sin confirmación DFS"
+    },
+    {
+      "id_maniobra": "prueba-sync-002",
+      "evento": "estado",
+      "estado_controlador": "BUSCAR_CRUCE",
+      "instante_monotonico": 46274.301048319,
+      "detalle": "Cinco observaciones de ancho confirmadas"
+    },
+    {
+      "id_maniobra": "prueba-sync-002",
+      "evento": "fallida",
+      "estado_controlador": "BUSCAR_CRUCE",
+      "instante_monotonico": 46301.816134039,
+      "detalle": "PARADA DE SEGURIDAD: Interrupción por usuario"
+    }
+  ],
+  "estado_captura": "incompleto",
+  "motivo": "Maniobra fallida: no registrar raíz"
+}
