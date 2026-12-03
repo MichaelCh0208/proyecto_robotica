@@ -695,7 +695,7 @@ Con $v=0$ obtenemos $\dot x=\dot y=0$ en el modelo ideal, y solo cambia la orien
 Definimos:
 
 $$
-\boxed{\theta_{\mathrm{objetivo}}=\operatorname{wrap}(\theta_0+\pi/2)}
+\boxed{\theta_{\mathrm{objetivo}}=\mathrm{wrap}(\theta_0+\pi/2)}
 $$
 
 para giro a la izquierda, o $-\pi/2$ para giro a la derecha. La función `wrap` normaliza los ángulos para poder comparar diferencias sin confundir cruces de $-\pi$ y $+\pi$.
@@ -759,11 +759,11 @@ Este resultado concuerda en magnitud y signo con el error físico negativo del i
 Se reutiliza la orientación deseada limitada:
 
 $$
-\boxed{\theta_{\mathrm{obj}}=\operatorname{sat}\!\left(\frac{K_y}{K_\theta}e_y,-10^\circ,+10^\circ\right),}
+\boxed{\theta_{\mathrm{obj}}=\mathrm{sat}\!\left(\frac{K_y}{K_\theta}e_y,-10^\circ,+10^\circ\right),}
 $$
 
 $$
-\boxed{\omega=\operatorname{sat}\!\left(K_\theta(\theta_{\mathrm{obj}}-e_{\theta,L}),-0.30,+0.30\right),}
+\boxed{\omega=\mathrm{sat}\!\left(K_\theta(\theta_{\mathrm{obj}}-e_{\theta,L}),-0.30,+0.30\right),}
 $$
 
 con $K_y=2.0$ y $K_\theta=1.0$ en las unidades correspondientes. A diferencia del control de giro puntual, esta corrección **cambia gradualmente el rumbo objetivo** a medida que disminuye el desplazamiento lateral.
@@ -852,7 +852,7 @@ PARADA_FINAL → FIN
 Una condición insegura puede llevar a `FALLO` y ordenar parada. Las comprobaciones incluyen actualidad del LiDAR y de odometría, espacio geométrico, discrepancia angular y tiempo máximo por estado. La discrepancia LiDAR–odometría se compara mediante:
 
 $$
-\Delta_\theta=\left|\operatorname{wrap}(e_{\theta,L}-e_{\theta,O})\right|.
+\Delta_\theta=\left|\mathrm{wrap}(e_{\theta,L}-e_{\theta,O})\right|.
 $$
 
 El criterio provisional reportado es **5°** durante tres barridos y parada inmediata con diferencias mayores que **10°** en la versión integrada, bajo las demás condiciones del programa.
@@ -917,16 +917,16 @@ Se conserva la numeración previa (1–16). Las expresiones complementarias de l
 | (7) | $d_{\mathrm{centro}}=d_{\mathrm{LiDAR}}+x_s$ | Aproximación de compensación longitudinal con $x_s\approx-0.035\,\mathrm m$ en condición alineada. |
 | (8) | $R_s=R+\varepsilon$ | Envolvente conservadora. |
 | (9a) | $t^*=((C-A)\cdot(B-A))/\lVert B-A\rVert^2$ | Proyección sobre la recta que contiene una pared. |
-| (9) | $\widehat t=\operatorname{clip}(t^*,0,1)$ | Restringir la proyección al segmento. |
+| (9) | $\widehat t=\mathrm{clip}(t^*,0,1)$ | Restringir la proyección al segmento. |
 | (10) | $d(C,AB)=\lVert C-(A+\widehat t(B-A))\rVert$ | Distancia a pared o esquina. |
 | (10a) | $d_{\min,\mathrm{mapa}}=\min_i d(C,S_i)$ | Menor separación nominal a segmentos. |
 | (10b) | $d_{\min,\mathrm{LiDAR}}=\min_i\lVert P_i-C_L\rVert$ | Menor separación a puntos LiDAR válidos. |
-| (11) | $\theta_{\mathrm{objetivo}}=\operatorname{wrap}(\theta_0+\pi/2)$ | Giro a la izquierda de 90°. |
+| (11) | $\theta_{\mathrm{objetivo}}=\mathrm{wrap}(\theta_0+\pi/2)$ | Giro a la izquierda de 90°. |
 | (12) | $e_y^{(1)}=M_{\mathrm{previo}}/2-d_R$ | Centrado con una pared disponible. |
-| (13) | $\theta_{\mathrm{obj}}=\operatorname{sat}((K_y/K_\theta)e_y,-10^\circ,10^\circ)$ | Rumbo objetivo para recentrado. |
-| (14) | $\omega=\operatorname{sat}(K_\theta(\theta_{\mathrm{obj}}-e_{\theta,L}),-0.30,0.30)$ | Seguimiento del rumbo; salida en rad/s. |
+| (13) | $\theta_{\mathrm{obj}}=\mathrm{sat}((K_y/K_\theta)e_y,-10^\circ,10^\circ)$ | Rumbo objetivo para recentrado. |
+| (14) | $\omega=\mathrm{sat}(K_\theta(\theta_{\mathrm{obj}}-e_{\theta,L}),-0.30,0.30)$ | Seguimiento del rumbo; salida en rad/s. |
 | (15) | $\widehat M=d_L+d_R$ | Estimación bilateral del ancho. |
-| (16) | $\Delta_\theta=\lvert\operatorname{wrap}(e_{\theta,L}-e_{\theta,O})\rvert$ | Supervisor LiDAR–odometría. |
+| (16) | $\Delta_\theta=\lvert\mathrm{wrap}(e_{\theta,L}-e_{\theta,O})\rvert$ | Supervisor LiDAR–odometría. |
 
 ### 12.2. Archivos y responsabilidad
 
