@@ -1,0 +1,19 @@
+{
+  "tipo": "observacion_frontal_pasiva",
+  "estado": "observacion_incompleta",
+  "umbral_m": 0.5,
+  "semiancho_grados": 12.0,
+  "barridos": 100,
+  "racha": 0,
+  "minimo_frontal_m": 2.0071322917938232,
+  "pose_odom": {
+    "x": 2.6185428658379646,
+    "y": -0.004783659794055929,
+    "yaw": -0.003919756931755614,
+    "velocidad_lineal": 0.0,
+    "velocidad_angular": 0.0
+  },
+  "autoriza_movimiento": false,
+  "nodo_dfs_registrado": false,
+  "advertencia": "Una pared frontal no demuestra por si sola un callejon sin salida ni una llegada DFS."
+}

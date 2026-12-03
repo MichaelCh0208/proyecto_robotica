@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540">
+<rect width="100%" height="100%" fill="#101820"/>
+<text x="28" y="38" fill="#ffffff" font-size="22" font-family="sans-serif">DFS — conexiones confirmadas</text>
+<text x="28" y="63" fill="#b8c7d4" font-size="12" font-family="sans-serif">Diagrama topológico ilustrativo; no representa distancias reales.</text>
+<circle cx="380.0" cy="75.0" r="24" fill="#2874a6" stroke="#a5dbfa" stroke-width="2"/>
+<text x="380.0" y="80.0" font-size="12" text-anchor="middle" fill="white" font-family="sans-serif">N0</text>
+<text x="28" y="505" fill="#b8c7d4" font-size="13" font-family="sans-serif">Nodos: 1 | recorridos confirmados: 0</text>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "id_maniobra": "dfs-000001",
+  "eventos": [
+    {
+      "id_maniobra": "dfs-000001",
+      "evento": "estado",
+      "estado_controlador": "BUSCAR_CRUCE",
+      "instante_monotonico": 45189.274252484,
+      "detalle": "Cinco observaciones de ancho confirmadas"
+    },
+    {
+      "id_maniobra": "dfs-000001",
+      "evento": "estado",
+      "estado_controlador": "APROXIMAR",
+      "instante_monotonico": 45216.573236094,
+      "detalle": "Centro=2.110 odom; faltante=1.033 m; bordes=(1.714,1.709); M=0.796"
+    },
+    {
+      "id_maniobra": "dfs-000001",
+      "evento": "estado",
+      "estado_controlador": "PARADA_CENTRO",
+      "instante_monotonico": 45271.973291918,
+      "detalle": "Faltante odométrico=0.025 m"
+    },
+    {
+      "id_maniobra": "dfs-000001",
+      "evento": "completada",
+      "estado_controlador": "PARADA_CENTRO",
+      "instante_monotonico": 45272.774535092,
+      "detalle": "ENSAYO TERMINADO: Centro estimado alcanzado; restante=0.025 m; desvío lateral odométrico=-0.000 m. SIN GIRO."
+    }
+  ],
+  "estado_captura": "incompleto",
+  "motivo": "Secuencia de estados incompleta"
+}

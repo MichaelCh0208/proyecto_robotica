@@ -1,0 +1,25 @@
+{
+  "sesion_odom": "laberinto-003",
+  "estado": "inicio_validado",
+  "odometria_reciente": true,
+  "scan_reciente": true,
+  "robot_detenido": true,
+  "entrada_habilitada": true,
+  "muestras_reposo": 5,
+  "barridos_geometricos_consecutivos": 5,
+  "duracion_reposo_s": 0.508,
+  "pose_odom": {
+    "x": -6.269519188949633e-17,
+    "y": 1.1169710765169295e-26,
+    "yaw": 9.159846246485751e-17,
+    "velocidad_lineal": -4.060815617701372e-20,
+    "velocidad_angular": -6.893175543915201e-20
+  },
+  "geometria_local": {
+    "ancho_estimado_m": 0.8062637895345688,
+    "distancia_izquierda_m": 0.40518735349178314,
+    "distancia_derecha_m": 0.40107643604278564,
+    "frente_sin_obstaculo_proximo": true
+  },
+  "advertencia": "Validación local de la entrada, no es comprobación global ni autorización de movimiento."
+}

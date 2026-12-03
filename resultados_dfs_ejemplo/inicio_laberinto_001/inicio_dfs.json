@@ -1,0 +1,18 @@
+{
+  "id_nodo": "S",
+  "sesion_odom": "laberinto-001",
+  "pose_odom": {
+    "x": 2.0523318359092917e-14,
+    "y": 1.022354480435862e-26,
+    "yaw": -2.9439385673056846e-14,
+    "velocidad_lineal": -3.138308735936563e-14,
+    "velocidad_angular": -8.915386462141261e-21
+  },
+  "estado": "inicio_registrado",
+  "tipo": "raiz_dfs_entrada",
+  "salidas_iniciales": [
+    "frente"
+  ],
+  "grafo_conexiones_confirmadas": 0,
+  "advertencia": "Inicio válido solo para esta sesión odométrica; no se ha recorrido ningún pasillo."
+}

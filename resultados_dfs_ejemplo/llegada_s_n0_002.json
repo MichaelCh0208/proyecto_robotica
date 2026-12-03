@@ -1,0 +1,16 @@
+{
+  "id_maniobra": "dfs-000001",
+  "estado": "error_validacion",
+  "evento_controlador_completado": false,
+  "muestras_reposo": 0,
+  "centro_geometrico_validado": false,
+  "nodo_dfs_registrado": false,
+  "motivo": "Estado recibido sin inicio",
+  "pose_odom": {
+    "x": -6.271693067294691e-17,
+    "y": 1.1169710763179545e-26,
+    "yaw": 9.159107854677643e-17,
+    "velocidad_lineal": 9.196401137487026e-21,
+    "velocidad_angular": 3.177113388207742e-19
+  }
+}

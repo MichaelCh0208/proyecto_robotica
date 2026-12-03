@@ -1,0 +1,16 @@
+{
+  "id_maniobra": "prueba-centro-007",
+  "estado": "reposo_validado",
+  "evento_controlador_completado": true,
+  "muestras_reposo": 5,
+  "centro_geometrico_validado": false,
+  "nodo_dfs_registrado": false,
+  "motivo": "Completada recibida; comprobando reposo odométrico",
+  "pose_odom": {
+    "x": 2.0902453561366174,
+    "y": -0.0003428633051261458,
+    "yaw": -0.0016158132213589527,
+    "velocidad_lineal": 0.0,
+    "velocidad_angular": 0.0
+  }
+}

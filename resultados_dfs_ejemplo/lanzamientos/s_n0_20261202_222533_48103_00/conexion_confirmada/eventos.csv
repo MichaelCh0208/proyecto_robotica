@@ -1,0 +1,7 @@
+numero,tiempo_s,tipo,nodo,origen,destino,id_maniobra,decision,salida,x,y,detalle
+1,0.0,nodo_nuevo_registrado,S,,,,,,-6.27168754189155e-17,1.1169710763184879e-26,entrada de la sesión
+2,1.0,decision_dfs,S,,,dfs-000001,explorar,frente,,,
+3,1.0,maniobra_iniciada,,S,,dfs-000001,explorar,frente,,,Orden pendiente de ejecución externa
+4,87.18645505099994,nodo_nuevo_registrado,N0,,,,,,2.116005226175318,-0.002813824309164014,
+5,87.18645505099994,llegada_confirmada_controlador,,,N0,dfs-000001,,,,,
+6,87.18645505099994,llegada_registrada_dfs,,S,N0,dfs-000001,explorar,frente,,,

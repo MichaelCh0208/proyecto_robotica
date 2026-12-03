@@ -895,7 +895,11 @@ La evidencia física más clara de recuperación es el descenso del error latera
 
 La existencia de un integrador por estados es un avance de implementación, pero **su funcionamiento autónomo completo debe juzgarse con sus propios logs y pruebas**, no inferirse de la concatenación de los ensayos aislados. Esta distinción preserva la trazabilidad entre lo deducido, lo programado y lo efectivamente observado.
 
+### Demostración experimental
 
+En el siguiente video se presenta el recorrido autónomo completo del robot, incluyendo la aproximación a la esquina, el giro de 90°, la recuperación del centro del pasillo y la detención ante la pared final.
+
+[![Demostración de la Fase 2](https://img.youtube.com/vi/r8THHahYMxA/0.jpg)](https://youtu.be/r8THHahYMxA)
 ## 12. Anexo: resumen de ecuaciones y correspondencia con código
 
 ### 12.1. Ecuaciones principales

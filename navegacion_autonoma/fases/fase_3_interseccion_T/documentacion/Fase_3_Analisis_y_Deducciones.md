@@ -753,6 +753,9 @@ Los scripts usan `/scan`, `/odom` y, únicamente con `--mover`, publican `geomet
 | Una lectura frontal aislada puede provocar una parada incorrecta. | Utilizar una mediana de las mediciones frontales y mantener una barrera de emergencia independiente. | Los umbrales dependen de la geometría del escenario y de la compensación del sensor. |
 | El README conserva rutas anteriores a la reorganización. | Utilizar las rutas actuales de `fases/fase_3_interseccion_T/codigo/`. | Los comandos históricos pueden requerir modificaciones para funcionar. |
 
+**Video Experimental**
+
+[![Demostración experimental](https://img.youtube.com/vi/jaxRX7n6jys/0.jpg)](https://youtu.be/jaxRX7n6jys)
 
 ## 12. Resumen de ecuaciones y archivos
 

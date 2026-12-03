@@ -1,0 +1,33 @@
+{
+  "tipo": "seguimiento_pasillo_desde_n0",
+  "sesion_referencial": "laberinto-005",
+  "estado": "limite_avance",
+  "motivo": "Avance acotado completado",
+  "movimiento_real": true,
+  "odometria_inicio": [
+    3.1912834658744265,
+    -0.007028675228577832,
+    -0.00391975693198876
+  ],
+  "odometria_final": [
+    3.490816164775673,
+    -0.008202776614390903,
+    -0.003919756931974883
+  ],
+  "ultima_evaluacion": {
+    "avance_m": 0.29314499999964583,
+    "deriva_m": 2.2171869375198217e-13,
+    "ey_m": 0.009921148419380188,
+    "et_rad": 0.016462883526123705,
+    "frontal_m": 2.264378786087036
+  },
+  "ultimo_rechazo_geometrico": null,
+  "conteo_rechazos_geometricos": {},
+  "recuperaciones": 0,
+  "eventos_recuperacion": [],
+  "racha_cierre": 0,
+  "muestras_reposo": 0,
+  "registra_nodo_dfs": false,
+  "registra_arista_dfs": false,
+  "advertencia": "Cierre frontal candidato NO equivale a callejon sin salida validado."
+}

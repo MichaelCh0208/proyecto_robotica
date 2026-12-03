@@ -1,0 +1,29 @@
+{
+  "tipo": "seguimiento_pasillo_desde_n0",
+  "sesion_referencial": "laberinto-005",
+  "estado": "diagnostico_pasivo_correcto",
+  "motivo": "Dos segmentos laterales compatibles; no se emitieron comandos",
+  "movimiento_real": false,
+  "odometria_inicio": [
+    2.6185428658379646,
+    -0.004783659794055929,
+    -0.003919756931755614
+  ],
+  "odometria_final": [
+    2.6185428658379646,
+    -0.004783659794055929,
+    -0.003919756931755614
+  ],
+  "ultima_evaluacion": {
+    "avance_m": 0.0,
+    "deriva_m": 0.0,
+    "ey_m": 0.009958997368812561,
+    "et_rad": 0.013357272386571719,
+    "frontal_m": 3.1366612911224365
+  },
+  "racha_cierre": 0,
+  "muestras_reposo": 0,
+  "registra_nodo_dfs": false,
+  "registra_arista_dfs": false,
+  "advertencia": "Cierre frontal candidato NO equivale a callejon sin salida validado."
+}

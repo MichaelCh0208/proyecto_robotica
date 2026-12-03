@@ -1,0 +1,51 @@
+{
+  "tipo": "diagnostico_desacuerdo_angular_n0_dfs",
+  "movimiento_autorizado": false,
+  "barridos": 123,
+  "validos": 120,
+  "rechazados": 3,
+  "motivos": {
+    "valida": 120,
+    "desacuerdo_angular_paredes": 2,
+    "pared_izquierda_residuo_excesivo": 1
+  },
+  "max_desacuerdo_grados": 5.802,
+  "umbral_desacuerdo_grados": 5.0,
+  "ejemplos_rechazo": [
+    {
+      "tiempo_s": 8.353,
+      "motivo": "desacuerdo_angular_paredes",
+      "alpha_izq_grados": 1.5,
+      "alpha_der_grados": -4.302,
+      "desacuerdo_grados": 5.802,
+      "puntos_izq": 10,
+      "puntos_der": 10,
+      "residuo_max_izq_m": 0.024511,
+      "residuo_max_der_m": 0.018873
+    },
+    {
+      "tiempo_s": 11.794,
+      "motivo": "pared_izquierda_residuo_excesivo",
+      "alpha_izq_grados": 1.288,
+      "alpha_der_grados": 0.316,
+      "desacuerdo_grados": null,
+      "puntos_izq": 10,
+      "puntos_der": 10,
+      "residuo_max_izq_m": 0.036477,
+      "residuo_max_der_m": 0.018659
+    },
+    {
+      "tiempo_s": 17.267,
+      "motivo": "desacuerdo_angular_paredes",
+      "alpha_izq_grados": 3.222,
+      "alpha_der_grados": -2.316,
+      "desacuerdo_grados": 5.538,
+      "puntos_izq": 10,
+      "puntos_der": 10,
+      "residuo_max_izq_m": 0.015182,
+      "residuo_max_der_m": 0.018108
+    }
+  ],
+  "csv": "resultados_dfs_ejemplo/diagnostico_angular_n0_005_movimiento.csv",
+  "advertencia": "Es un diagnóstico de LiDAR: no modifica ni valida decisiones DFS ni autoriza movimiento."
+}

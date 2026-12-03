@@ -1,0 +1,29 @@
+{
+  "tipo": "seguimiento_pasillo_desde_n0",
+  "sesion_referencial": "laberinto-005",
+  "estado": "cierre_frontal_candidato",
+  "motivo": "Frente persistente, dos paredes y reposo; NO clasifica callejon sin salida",
+  "movimiento_real": false,
+  "modo_validacion_cierre_reposo": true,
+  "publica_cmd_vel": false,
+  "odometria_inicio": [
+    5.181788787358107,
+    -0.0030975641446807554,
+    0.0011311345001041588
+  ],
+  "odometria_final": [
+    5.181788787358107,
+    -0.0030975641446807554,
+    0.0011311345001041588
+  ],
+  "ultima_evaluacion": null,
+  "ultimo_rechazo_geometrico": null,
+  "conteo_rechazos_geometricos": {},
+  "recuperaciones": 0,
+  "eventos_recuperacion": [],
+  "racha_cierre": 5,
+  "muestras_reposo": 50,
+  "registra_nodo_dfs": false,
+  "registra_arista_dfs": false,
+  "advertencia": "Cierre frontal candidato NO equivale a callejon sin salida validado."
+}

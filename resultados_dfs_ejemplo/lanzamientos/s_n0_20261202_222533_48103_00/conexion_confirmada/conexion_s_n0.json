@@ -1,0 +1,18 @@
+{
+  "sesion_odom": "laberinto-005",
+  "id_maniobra": "dfs-000001",
+  "estado": "conexion_confirmada",
+  "origen": "S",
+  "destino": "N0",
+  "centro_n0_odom": {
+    "x": 2.116005226175318,
+    "y": -0.002813824309164014
+  },
+  "distancia_longitudinal_desde_s_m": 2.116005226175318,
+  "desviacion_lateral_desde_s_m": -0.002813824309164208,
+  "geometria": "fase4_confirmada",
+  "reposo": "reposo_validado",
+  "nodos_confirmados": 2,
+  "recorridos_confirmados": 1,
+  "advertencia": "Registro offline de un recorrido supervisado; no habilita aún otros movimientos DFS."
+}

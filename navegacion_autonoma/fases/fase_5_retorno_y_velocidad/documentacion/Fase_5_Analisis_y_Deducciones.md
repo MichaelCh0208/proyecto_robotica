@@ -344,19 +344,10 @@ ESPERA → BUSCAR_CRUCE → APROXIMAR → PARADA_CENTRO
 
 El diagrama presenta el flujo principal. Las pausas de comprobación, los caminos específicos de `frente` y cualquier transición a `FALLO` se mantienen en los controladores heredados. Según el script ejecutado, la secuencia se detiene antes (por ejemplo, 5.1 termina después del giro de 180°).
 
-### 10.2. Pruebas por script
 
-Los scripts disponen de `--diagnostico` (pasivo por defecto) y `--mover` (autoriza publicar movimiento). Los controladores de regreso permiten `--direccion {izquierda,derecha,frente}`, `--sentido-retorno {izquierda,derecha}` y `--velocidad-recta {0.04,0.06}`. Estos argumentos determinan **qué ensayo se realiza**; no equivalen a una elección autónoma de exploración.
+**Video de resultados**
 
-El diagnóstico `tests/diagnostico_tiempo_velocidad.py` escucha `/odom` y `/cmd_vel` y no publica velocidades. La comparación de tiempo simulado y real se hace con marcas temporales de odometría, sin requerir `/clock` conectado: 
-
-$$
-\boxed{\mathrm{RTF}_{\mathrm{obs}}=\frac{\Delta t_{\mathrm{sim}}}{\Delta t_{\mathrm{real}}}},\qquad
-\boxed{v_{xy,\mathrm{sim}}=\frac{\Delta d_{xy}}{\Delta t_{\mathrm{sim}}}},\qquad
-\boxed{v_{xy,\mathrm{real}}=\frac{\Delta d_{xy}}{\Delta t_{\mathrm{real}}}}.
-$$
-
-Aquí RTF es la relación observada entre tiempos del registro, no una garantía del desempeño del simulador. La velocidad comandada puede diferir de la velocidad odométrica y ambas de la velocidad aparente por segundo real.
+[![Demostración experimental](https://img.youtube.com/vi/NjzvYqvH7Hs/0.jpg)](https://youtu.be/NjzvYqvH7Hs)
 
 ## 11. Problemas, decisiones y limitaciones
 

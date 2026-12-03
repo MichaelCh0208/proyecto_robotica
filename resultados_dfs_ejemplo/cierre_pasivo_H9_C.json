@@ -1,0 +1,49 @@
+{
+  "tipo": "verificacion_pasiva_cierre_n0",
+  "estado": "condiciones_pasivas_compatibles",
+  "barridos": 5,
+  "odometrias": 44,
+  "racha_frontal": 5,
+  "racha_reposo": 44,
+  "muestras_requeridas": 5,
+  "umbral_entrada_controlador_m": 0.55,
+  "umbral_permanencia_m": 0.58,
+  "ultima_distancia_frontal_m": 0.5722849369049072,
+  "minimo_frontal_valido_m": 0.5547294616699219,
+  "pose_odom": [
+    5.181788787358107,
+    -0.0030975641446807554,
+    0.0011311345001041588
+  ],
+  "ultima_razon": null,
+  "conteo_rechazos": {},
+  "evidencias_frontales_recientes": [
+    {
+      "frente_m": 0.572709,
+      "racha": 1
+    },
+    {
+      "frente_m": 0.562969,
+      "racha": 2
+    },
+    {
+      "frente_m": 0.566542,
+      "racha": 3
+    },
+    {
+      "frente_m": 0.554729,
+      "racha": 4
+    },
+    {
+      "frente_m": 0.572285,
+      "racha": 5
+    }
+  ],
+  "publica_cmd_vel": false,
+  "autoriza_movimiento": false,
+  "ejecuto_estado_PARADA_CIERRE": false,
+  "cierre_frontal_candidato_del_controlador": false,
+  "registra_nodo_dfs": false,
+  "registra_arista_dfs": false,
+  "advertencia": "Confirma condiciones pasivas, no la transición ROS PARADA_CIERRE, ni un callejón sin salida, ni llegada DFS."
+}

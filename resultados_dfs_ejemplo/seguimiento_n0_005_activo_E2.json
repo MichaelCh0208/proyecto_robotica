@@ -1,0 +1,54 @@
+{
+  "tipo": "seguimiento_pasillo_desde_n0",
+  "sesion_referencial": "laberinto-005",
+  "estado": "limite_avance",
+  "motivo": "Avance acotado completado",
+  "movimiento_real": true,
+  "odometria_inicio": [
+    2.8874458000458314,
+    -0.005837699332450446,
+    -0.003919756931711205
+  ],
+  "odometria_final": [
+    3.090364241166055,
+    -0.006633094372068431,
+    -0.0039197569316806735
+  ],
+  "ultima_evaluacion": {
+    "avance_m": 0.1965899999992813,
+    "deriva_m": 1.4865387566731503e-13,
+    "ey_m": 0.0008111894130706787,
+    "et_rad": -0.029725067857235422,
+    "frontal_m": 2.6637167930603027
+  },
+  "ultimo_rechazo_geometrico": "desacuerdo_angular_paredes",
+  "conteo_rechazos_geometricos": {
+    "desacuerdo_angular_paredes": 2
+  },
+  "recuperaciones": 2,
+  "eventos_recuperacion": [
+    {
+      "evento": "inicio",
+      "motivo": "desacuerdo_angular_paredes",
+      "tiempo_desde_inicio_s": 2.017
+    },
+    {
+      "evento": "recuperada",
+      "tiempo_desde_inicio_s": 3.018
+    },
+    {
+      "evento": "inicio",
+      "motivo": "desacuerdo_angular_paredes",
+      "tiempo_desde_inicio_s": 3.218
+    },
+    {
+      "evento": "recuperada",
+      "tiempo_desde_inicio_s": 4.217
+    }
+  ],
+  "racha_cierre": 0,
+  "muestras_reposo": 0,
+  "registra_nodo_dfs": false,
+  "registra_arista_dfs": false,
+  "advertencia": "Cierre frontal candidato NO equivale a callejon sin salida validado."
+}

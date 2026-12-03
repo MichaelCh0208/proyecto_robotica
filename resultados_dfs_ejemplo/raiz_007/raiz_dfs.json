@@ -1,0 +1,24 @@
+{
+  "id_maniobra": "prueba-centro-007",
+  "id_nodo": "N0",
+  "centro_estimado_odom": {
+    "x": 2.115002142339411,
+    "y": -0.0003828656824044164
+  },
+  "salidas_confirmadas_relativas": [
+    "frente",
+    "izquierda",
+    "atras",
+    "derecha"
+  ],
+  "yaw_odom": -0.0016158132213589527,
+  "centro_longitudinal_original": 2.115,
+  "distancia_restante_recalculada_m": 0.024756818520985657,
+  "criterios": {
+    "fase4_aproximar_confirmada": true,
+    "evento_completada": true,
+    "reposo_validado": true,
+    "raiz_registrada": true
+  },
+  "advertencia": "Raíz de la sesión odométrica actual; no es mapa global ni prueba independiente del detector."
+}
