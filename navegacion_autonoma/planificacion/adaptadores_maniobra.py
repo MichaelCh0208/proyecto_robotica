@@ -13,11 +13,13 @@ try:
     from .confirmacion_geometrica import ObservacionCruce
     from .reconocimiento_espacial import Centro
     from .validacion_llegada_ros import PoseReposo
+    from .validador_callejon_terminal import ResultadoCallejon
 except ImportError:
     from contrato_maniobras_dfs import OrdenManiobra
     from confirmacion_geometrica import ObservacionCruce
     from reconocimiento_espacial import Centro
     from validacion_llegada_ros import PoseReposo
+    from validador_callejon_terminal import ResultadoCallejon
 
 
 class TipoEventoAdaptador(str, Enum):
@@ -42,6 +44,8 @@ class DatosLlegada:
     robot_detenido_confirmado: bool
     scans_s: tuple[float, ...]
     poses_reposo: tuple[PoseReposo, ...]
+    sesion_id: Optional[str] = None
+    validacion_terminal: Optional[ResultadoCallejon] = None
 
 
 @dataclass(frozen=True)
@@ -52,6 +56,7 @@ class EventoAdaptador:
     estado_controlador: Optional[str] = None
     detalle: str = ''
     llegada: Optional[DatosLlegada] = None
+    session_id: Optional[str] = None
 
 
 class AdaptadorManiobra(Protocol):

@@ -18,20 +18,24 @@ try:
     )
     from .contrato_maniobras_dfs import (
         EvidenciaPreparacion, EstadoPreparacion, OrdenManiobra, ResultadoPreparacion,
-        preparar_maniobra,
+        TOLERANCIA_ANGULAR_GRADOS, normalizar_angulo, preparar_maniobra,
+        traducir_orientaciones,
     )
     from .orquestador_dfs import OrquestadorDFS, ResultadoOrquestacion
     from .validacion_llegada_ros import ValidadorLlegada
+    from .validador_callejon_terminal import EstadoCallejon, ResultadoCallejon
 except ImportError:
     from adaptadores_maniobra import (
         AdaptadorManiobra, DatosLlegada, EventoAdaptador, TipoEventoAdaptador,
     )
     from contrato_maniobras_dfs import (
         EvidenciaPreparacion, EstadoPreparacion, OrdenManiobra, ResultadoPreparacion,
-        preparar_maniobra,
+        TOLERANCIA_ANGULAR_GRADOS, normalizar_angulo, preparar_maniobra,
+        traducir_orientaciones,
     )
     from orquestador_dfs import OrquestadorDFS, ResultadoOrquestacion
     from validacion_llegada_ros import ValidadorLlegada
+    from validador_callejon_terminal import EstadoCallejon, ResultadoCallejon
 
 
 class EstadoEjecutor(str, Enum):
@@ -66,11 +70,42 @@ def _firma_decision(e: EvidenciaPreparacion) -> tuple:
             e.maniobra_incompatible_activa)
 
 
+def _evidencia_decision_compatible(preparada: EvidenciaPreparacion,
+                                   actual: EvidenciaPreparacion,
+                                   orden: OrdenManiobra) -> bool:
+    """Tolera ruido dentro del criterio angular existente sin cambiar topología."""
+    try:
+        if (actual.sesion_odom != preparada.sesion_odom
+                or actual.nodo_actual != preparada.nodo_actual
+                or tuple(actual.salidas_disponibles) != tuple(preparada.salidas_disponibles)
+                or set(actual.rumbos_salidas_rad) != set(preparada.rumbos_salidas_rad)
+                or actual.pose_vigente is not True or actual.scan_vigente is not True
+                or actual.geometria_valida is not True or actual.robot_detenido is not True
+                or actual.maniobra_incompatible_activa is not False):
+            return False
+        limite = math.radians(TOLERANCIA_ANGULAR_GRADOS)
+        if abs(normalizar_angulo(
+                actual.rumbo_actual_rad - preparada.rumbo_actual_rad)) > limite:
+            return False
+        for salida in preparada.rumbos_salidas_rad:
+            if abs(normalizar_angulo(actual.rumbos_salidas_rad[salida]
+                                     - preparada.rumbos_salidas_rad[salida])) > limite:
+                return False
+        delta, relativa = traducir_orientaciones(
+            actual.rumbo_actual_rad, actual.rumbos_salidas_rad[orden.salida_dfs])
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+        return False
+    return (relativa is orden.maniobra_relativa
+            and abs(normalizar_angulo(delta - orden.giro_relativo_rad)) <= limite)
+
+
 class EjecutorDFS:
     """FSM central; la salida DFS se traduce según el rumbo odométrico actual."""
-    def __init__(self, orquestador: OrquestadorDFS, adaptador: AdaptadorManiobra):
+    def __init__(self, orquestador: OrquestadorDFS, adaptador: AdaptadorManiobra,
+                 *, exigir_sesion_eventos: bool = False):
         self.orquestador = orquestador
         self.adaptador = adaptador
+        self.exigir_sesion_eventos = exigir_sesion_eventos
         self.estado = EstadoEjecutor.INACTIVO
         self._orden: Optional[OrdenManiobra] = None
         self._firma_preparada: Optional[tuple] = None
@@ -141,7 +176,7 @@ class EjecutorDFS:
         if not isinstance(evidencia_actual, EvidenciaPreparacion):
             return self._fallar('datos_invalidos', ahora_s, 'evidencia_actual_ausente')
         try:
-            firma_actual = _firma_decision(evidencia_actual)
+            snapshot_estable = _firma_decision(orden.evidencia) == self._firma_preparada
             pose_valida = (evidencia_actual.pose_vigente is True
                            and evidencia_actual.scan_vigente is True
                            and evidencia_actual.geometria_valida is True
@@ -150,8 +185,9 @@ class EjecutorDFS:
                            and math.isfinite(evidencia_actual.instante_pose_s)
                            and evidencia_actual.instante_pose_s <= ahora_s)
         except (AttributeError, TypeError, ValueError, OverflowError):
-            firma_actual, pose_valida = None, False
-        if firma_actual != self._firma_preparada or not pose_valida:
+            snapshot_estable, pose_valida = False, False
+        if (not snapshot_estable or not pose_valida or not _evidencia_decision_compatible(
+                orden.evidencia, evidencia_actual, orden)):
             return self._fallar('datos_invalidos', ahora_s,
                                 'evidencia_cambio_o_perdio_vigencia')
         # Nunca se confía en el Dictamen guardado en OrdenManiobra.
@@ -210,6 +246,10 @@ class EjecutorDFS:
                              and not isinstance(evento.instante_s, bool)
                              and math.isfinite(evento.instante_s))
             if (evento.id_maniobra != orden.id_maniobra or not tiempo_valido
+                    or (self.exigir_sesion_eventos
+                        and evento.session_id != orden.sesion_odom)
+                    or (evento.session_id is not None
+                        and evento.session_id != orden.sesion_odom)
                     or evento.instante_s < self._ultimo_evento_s):
                 tiempo_fallo = (max(evento.instante_s, self._ultimo_evento_s)
                                 if tiempo_valido else self._ultimo_evento_s)
@@ -285,29 +325,50 @@ class EjecutorDFS:
             return ResultadoEjecucion(self.estado, orden.id_maniobra,
                                       'reserva_expirada_antes_de_confirmar', plazo)
         try:
-            validador = ValidadorLlegada(orden.id_maniobra)
-            for recibido in self._eventos_controlador:
-                tipo = recibido.tipo.value
-                if recibido.tipo not in (TipoEventoAdaptador.INICIADA,
-                                         TipoEventoAdaptador.ESTADO,
-                                         TipoEventoAdaptador.COMPLETADA,
-                                         TipoEventoAdaptador.FALLIDA):
-                    continue
-                payload = {'id_maniobra': orden.id_maniobra, 'evento': tipo,
-                           'instante_monotonico': recibido.instante_s}
-                if recibido.estado_controlador is not None:
-                    payload['estado_controlador'] = recibido.estado_controlador
-                validador.registrar_evento(json.dumps(payload), recibido.instante_s)
-            for scan_s in llegada.scans_s:
-                validador.registrar_scan(scan_s)
-            for pose in llegada.poses_reposo:
-                validador.registrar_odom(pose)
-            tiempo_validacion = max((p.recibido_s for p in llegada.poses_reposo),
-                                    default=evento.instante_s)
+            terminal = llegada.validacion_terminal
+            if terminal is not None:
+                if (not isinstance(terminal, ResultadoCallejon)
+                        or terminal.estado is not EstadoCallejon.VALIDADO
+                        or terminal.confirmable_dfs is not True
+                        or terminal.sesion_id != orden.sesion_odom
+                        or terminal.maniobra_id != orden.id_maniobra
+                        or terminal.inicio_reserva_s != orden.reserva.inicio_monotonico_s
+                        or terminal.limite_reserva_s != orden.reserva.limite_s
+                        or llegada.sesion_id != orden.sesion_odom
+                        or terminal.salidas != llegada.salidas
+                        or terminal.salida_regreso != llegada.salida_regreso):
+                    raise ValueError('validacion_terminal_no_autorizable_o_incompatible')
+                estado_validacion = 'reposo_validado'
+            else:
+                validador = ValidadorLlegada(orden.id_maniobra)
+                for recibido in self._eventos_controlador:
+                    tipo = recibido.tipo.value
+                    if recibido.tipo not in (TipoEventoAdaptador.INICIADA,
+                                             TipoEventoAdaptador.ESTADO,
+                                             TipoEventoAdaptador.COMPLETADA,
+                                             TipoEventoAdaptador.FALLIDA):
+                        continue
+                    payload = {'id_maniobra': orden.id_maniobra, 'evento': tipo,
+                               'instante_monotonico': recibido.instante_s}
+                    if recibido.estado_controlador is not None:
+                        payload['estado_controlador'] = recibido.estado_controlador
+                    validador.registrar_evento(json.dumps(payload), recibido.instante_s)
+                for scan_s in llegada.scans_s:
+                    validador.registrar_scan(scan_s)
+                for pose in llegada.poses_reposo:
+                    validador.registrar_odom(pose)
+            # The timer may already have advanced the supervisor clock after
+            # the last sensor sample. Keep validation monotonic while the
+            # validators independently enforce sample freshness.
+            tiempo_validacion = max(
+                evento.instante_s,
+                max((p.recibido_s for p in llegada.poses_reposo),
+                    default=evento.instante_s))
             if any(not math.isfinite(scan) or scan > tiempo_validacion
                    for scan in llegada.scans_s):
                 raise ValueError('scan_futuro_o_tiempo_invalido')
-            estado_validacion = validador.resultado(tiempo_validacion)['estado']
+            if terminal is None:
+                estado_validacion = validador.resultado(tiempo_validacion)['estado']
         except (ValueError, TypeError, AttributeError) as exc:
             return self._fallar('datos_invalidos', evento.instante_s,
                                 f'evidencia_llegada_invalida: {exc}')

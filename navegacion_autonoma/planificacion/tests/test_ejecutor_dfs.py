@@ -3,6 +3,7 @@ import sys
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
@@ -17,6 +18,7 @@ from ejecutor_dfs import EjecutorDFS, EstadoEjecutor
 from escenario_dfs_sintetico import ejecutar_escenario_sintetico
 from orquestador_dfs import OrquestadorDFS
 from reconocimiento_espacial import Centro
+from seguimiento_pasillo_core import MAX_AVANCE, SeguimientoPasilloCore
 
 
 def geometria(yaw=0.0):
@@ -102,6 +104,27 @@ class TestEjecutorDFS(unittest.TestCase):
         self.assertIn('evidencia_cambio', r.detalle)
         self.assertEqual(self.adaptador.ordenes, [])
 
+    def test_ruido_odom_menor_a_tolerancia_existente_no_rechaza(self):
+        actual = replace(self.evidencia, rumbo_actual_rad=math.radians(.5),
+                         instante_pose_s=1.11)
+        r = self.ejecutor.ejecutar(actual, ahora_s=1.12)
+        self.assertEqual(r.estado, EstadoEjecutor.CONFIRMADO, r.detalle)
+
+    def test_cambio_angular_mayor_a_tolerancia_existente_rechaza(self):
+        actual = replace(self.evidencia, rumbo_actual_rad=math.radians(13),
+                         instante_pose_s=1.11)
+        r = self.ejecutor.ejecutar(actual, ahora_s=1.12)
+        self.assertEqual(r.estado, EstadoEjecutor.BLOQUEADO)
+        self.assertEqual(self.adaptador.ordenes, [])
+
+    def test_mapa_de_rumbos_actual_invalido_bloquea_sin_excepcion(self):
+        actual = replace(self.evidencia, rumbos_salidas_rad=None,
+                         instante_pose_s=1.11)
+        r = self.ejecutor.ejecutar(actual, ahora_s=1.12)
+        self.assertEqual(r.estado, EstadoEjecutor.BLOQUEADO)
+        self.assertIn('evidencia_cambio', r.detalle)
+        self.assertEqual(self.adaptador.ordenes, [])
+
     def test_cancelacion_bloquea_y_no_confirma_transaccion(self):
         cancel = AdaptadorCancelacion()
         self.ejecutor = EjecutorDFS(self.orq, cancel)
@@ -156,6 +179,60 @@ class TestEjecutorDFS(unittest.TestCase):
         self.assertEqual(r.estado, EstadoEjecutor.BLOQUEADO)
         self.assertIn('no_coincide', r.detalle)
         self.assertNotIn('N0', self.orq.dfs.nodos)
+
+    def test_integracion_sintetica_prepara_sigue_pasillo_y_confirma_con_evidencia_valida(self):
+        geometria_n0 = geometria()
+        orq = OrquestadorDFS()
+        orq.registrar_raiz('N0', ('frente',), Centro(0.0, 0.0),
+                           geometria_n0, tiempo_s=0.0)
+
+        # El core recibe barridos y poses reproducibles. Sus comandos son
+        # intenciones internas; este test no crea ROS ni publica velocidades.
+        core = SeguimientoPasilloCore(
+            mover=True, reloj=lambda: 0.0,
+            estimador=lambda scan: ((0.0, 0.0, 1.8 - scan.x, 0.4, 0.4), None))
+        posiciones = (0.0, 0.0, 0.0, 0.0, 0.0, 0.2, 0.4, 0.6, 0.8)
+        for i, x in enumerate(posiciones, start=1):
+            now = i * 0.05
+            scan = SimpleNamespace(ranges=[1.0] * 360, x=x,
+                                   angle_min=-math.pi,
+                                   angle_increment=2 * math.pi / 360,
+                                   range_min=0.05, range_max=8.0)
+            q = SimpleNamespace(x=0.0, y=0.0, z=0.0, w=1.0)
+            odom = SimpleNamespace(
+                pose=SimpleNamespace(pose=SimpleNamespace(
+                    position=SimpleNamespace(x=x, y=0.0), orientation=q)),
+                twist=SimpleNamespace(twist=SimpleNamespace(
+                    linear=SimpleNamespace(x=0.0),
+                    angular=SimpleNamespace(z=0.0))))
+            core.recibir_scan(scan, now)
+            core.recibir_odom(odom, now)
+            core.paso(now)
+
+        self.assertEqual(core.estado, 'SEGUIR_PASILLO')
+        self.assertAlmostEqual(core.info['avance_m'], 0.8)
+        self.assertLessEqual(core.info['avance_m'], MAX_AVANCE)
+        self.assertEqual(core.last_cmd, (0.030, 0.0))
+
+        llegada = llegada_sintetica('N1', ('atras',), 'atras',
+                                    Centro(0.8, 0.0), geometria(), 1.31)
+        adaptador = AdaptadorSinteticoDeterminista(
+            lambda orden, ahora: llegada if core.estado == 'SEGUIR_PASILLO'
+            and core.info['avance_m'] <= MAX_AVANCE else None)
+        ejecutor = EjecutorDFS(orq, adaptador)
+        propuesta = orq.proponer(tiempo_s=1.25, limite_s=10.0)
+        evidencia = EvidenciaPreparacion(
+            'odom-sintetica', 'N0', ('frente',), 0.0, {'frente': 0.0},
+            0.20, True, True, True, True)
+        preparado = ejecutor.preparar(propuesta, evidencia, ahora_s=1.25)
+        self.assertTrue(preparado.preparada, preparado.motivo)
+        resultado = ejecutor.ejecutar(evidencia, ahora_s=1.26)
+
+        self.assertEqual(resultado.estado, EstadoEjecutor.CONFIRMADO,
+                         resultado.detalle)
+        self.assertEqual(adaptador.ordenes, [propuesta.id_maniobra])
+        self.assertEqual(orq.dfs.pila, ['N0', 'N1'])
+        self.assertEqual(orq.supervisor.estado, 'libre')
 
 
 if __name__ == '__main__':
