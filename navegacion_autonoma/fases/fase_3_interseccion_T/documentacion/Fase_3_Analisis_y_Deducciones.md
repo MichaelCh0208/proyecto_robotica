@@ -498,7 +498,7 @@ Antes de autorizar el giro de 90°, verifica las siguientes condiciones:
 |---|---|---|
 | Error longitudinal | $\lvert s_{\mathrm{restante}}\rvert\leq0.045\ \mathrm{m}$ | El robot debe encontrarse a 4.5 cm o menos de la posición longitudinal objetivo. |
 | Desviación lateral odométrica | $\lvert e_{\perp}\rvert\leq0.060\ \mathrm{m}$ | El robot no debe estar desplazado lateralmente más de 6 cm respecto al eje de referencia del pasillo inicial. |
-| Error de rumbo previo | $\lvert\operatorname{wrap}(\psi-\psi_{\mathrm{ref}})\rvert\leq8^\circ$ | El robot debe conservar una orientación aproximadamente paralela al pasillo inicial. |
+| Error de rumbo previo | $\lvert\mathrm{wrap}(\psi-\psi_{\mathrm{ref}})\rvert\leq8^\circ$ | El robot debe conservar una orientación aproximadamente paralela al pasillo inicial. |
 | Reposo lineal | $\lvert v_{\mathrm{odom}}\rvert\leq0.005\ \mathrm{m/s}$ | El robot debe haber dejado prácticamente de trasladarse. |
 | Reposo angular | $\lvert\omega_{\mathrm{odom}}\rvert\leq0.02\ \mathrm{rad/s}$ | El robot debe haber dejado prácticamente de rotar. |
 | Distancia frontal LiDAR | $f\geq0.38\ \mathrm{m}$ | Debe existir una separación frontal de al menos 38 cm respecto a la pared que cierra el pasillo inicial. |
@@ -526,7 +526,7 @@ Al ordenar $v=0$, buscamos que la rotación cambie la orientación sin traslaci�
 Definimos $\sigma=+1$ para izquierda y $\sigma=-1$ para derecha. Con $\psi_0$ al inicio del giro, el progreso dirigido es:
 
 $$
-\boxed{p=\sigma\,\operatorname{wrap}(\psi-\psi_0).}
+\boxed{p=\sigma\,\mathrm{wrap}(\psi-\psi_0).}
 $$
 
 Así podemos utilizar un solo criterio de finalización para ambos sentidos: avanzar angularmente hacia $p\approx\pi/2$. `wrap` evita errores al cruzar el intervalo de representación $[-\pi,\pi]$.
@@ -556,7 +556,7 @@ Durante este movimiento aplica pequeñas correcciones para conservar aproximadam
 
 $$
 \boxed{
-\omega=\operatorname{sat}
+\omega=\mathrm{sat}
 (-1.5e_\psi-0.9e_\perp,-0.10,+0.10)
 }
 $$
@@ -579,7 +579,7 @@ Calculamos una orientación media utilizando:
 $$
 \boxed{
 \bar\psi=
-\operatorname{atan2}
+\mathrm{atan2}
 \left(
 \overline{\sin\psi_i},
 \overline{\cos\psi_i}
@@ -610,7 +610,7 @@ Cuando se confirman cinco pares de paredes compatibles, utilizamos ambas distanc
 $$
 \boxed{
 e_y^{(2)}=
-\frac{\operatorname{mediana}(d_L)-\operatorname{mediana}(d_R)}{2}
+\frac{\mathrm{mediana}(d_L)-\mathrm{mediana}(d_R)}{2}
 }
 $$
 
@@ -763,18 +763,18 @@ Los scripts usan `/scan`, `/odom` y, únicamente con `--mover`, publican `geomet
 
 | Nº | Ecuación | Aplicación |
 |---|---|---|
-| (1) | $\widehat b\approx d/|\tan\widehat\alpha|$ | Extremo longitudinal de abertura |
+| (1) | $\widehat b\approx d/\lvert\tan\widehat\alpha\rvert$ | Extremo longitudinal de abertura |
 | (2) | $\widehat M_I=f-b_I$, $\widehat M_D=f-b_D$ | Anchos longitudinales preliminares |
 | (3) | $C_I=(b_I+f)/2$, $C_D=(b_D+f)/2$ | Centros de ambas aberturas |
-| (4) | $\Delta_C=|C_I-C_D|$ | Compatibilidad de centros |
+| (4) | $\Delta_C=\lvertC_I-C_D\rvert$ | Compatibilidad de centros |
 | (5) | $s_*=(C_I+C_D)/2$ | Centro local de T respecto al LiDAR |
 | (6) | $s_{\mathrm{robot}}=s_*+x_{\mathrm{offset}}$ | Compensación longitudinal |
 | (7) | $P_{\mathrm{meta}}=P_0+s_{\mathrm{robot}}(\cos\psi_0,\sin\psi_0)$ | Meta odométrica congelada |
 | (8) | $s_{\mathrm{restante}}=(P_{\mathrm{meta}}-P)\cdot u_{\mathrm{ref}}$ | Distancia restante |
-| (9) | $p=\sigma\operatorname{wrap}(\psi-\psi_0)$ | Progreso de giro dirigido |
+| (9) | $p=\sigma\mathrm{wrap}(\psi-\psi_0)$ | Progreso de giro dirigido |
 | (10) | $e_y^{(1)}=M_{\mathrm{ref}}/2-d_R$ | Centrado unilateral |
 | (11) | $e_y^{(2)}=(\widetilde d_L-\widetilde d_R)/2$ | Centrado bilateral con medianas |
-| (12) | $\bar\psi=\operatorname{atan2}(\overline{\sin\psi_i},\overline{\cos\psi_i})$ | Calibración angular circular |
+| (12) | $\bar\psi=\mathrm{atan2}(\overline{\sin\psi_i},\overline{\cos\psi_i})$ | Calibración angular circular |
 | (13) | $d_{\mathrm{normal}}=M_{\mathrm{ref}}/2-x_{\mathrm{offset}}+0.060$ | Parada final filtrada |
 | (14) | $d_{\mathrm{emergencia}}=M_{\mathrm{ref}}/2-x_{\mathrm{offset}}+0.015$ | Parada final inmediata |
 

@@ -77,7 +77,7 @@ No basta con afirmar que los rayos «apuntan a la izquierda»: hay que comprobar
 En un mensaje `LaserScan`, el índice se obtiene a partir del ángulo solicitado:
 
 $$
-\boxed{i=\operatorname{round}\left(\frac{\theta_{\mathrm{pedido}}-\theta_{\min}}{\Delta\theta}\right),\qquad
+\boxed{i=\mathrm{round}\left(\frac{\theta_{\mathrm{pedido}}-\theta_{\min}}{\Delta\theta}\right),\qquad
 \theta_{\mathrm{real}}=\theta_{\min}+i\Delta\theta.}
 $$
 
@@ -119,7 +119,7 @@ La implementación combinó dos niveles:
 2. **Mediana temporal:** para el error lateral, el error angular y la distancia frontal se guardan los cinco últimos barridos y se utiliza su mediana.
 
 $$
-\boxed{\widetilde z(t)=\operatorname{mediana}\{z(t),z(t-1),\ldots,z(t-4)\}.}
+\boxed{\widetilde z(t)=\mathrm{mediana}\{z(t),z(t-1),\ldots,z(t-4)\}.}
 $$
 
 El segundo filtrado reduce fluctuaciones, pero introduce un compromiso: el resultado puede reaccionar con más demora frente a cambios reales. Por ello las comprobaciones de emergencia emplean también datos recientes del barrido actual, sin confiar exclusivamente en la mediana temporal.
@@ -212,7 +212,7 @@ $$
 De ahí se obtiene el ángulo dirigido:
 
 $$
-\boxed{\alpha_0=\operatorname{atan2}(y_2-y_1,\;x_2-x_1).}\tag{4}
+\boxed{\alpha_0=\mathrm{atan2}(y_2-y_1,\;x_2-x_1).}\tag{4}
 $$
 
 ### 4.3. Normalización: una recta no tiene orientación única
@@ -488,10 +488,10 @@ Si se incrementa demasiado $K_y$, una pequeña desviación lateral produce una o
 Por tanto se adoptó:
 
 $$
-\boxed{\omega=\operatorname{sat}(\omega,-0.30,0.30)\ \mathrm{rad/s}.}\tag{13}
+\boxed{\omega=\mathrm{sat}(\omega,-0.30,0.30)\ \mathrm{rad/s}.}\tag{13}
 $$
 
-La función $\operatorname{sat}(z,a,b)=\max(a,\min(z,b))$ mantiene la señal dentro de un intervalo. Este límite modera la maniobra, **pero no garantiza por sí solo que nunca haya una colisión**: también se necesitan comprobaciones de distancia lateral, orientación y velocidad.
+La función $\mathrm{sat}(z,a,b)=\max(a,\min(z,b))$ mantiene la señal dentro de un intervalo. Este límite modera la maniobra, **pero no garantiza por sí solo que nunca haya una colisión**: también se necesitan comprobaciones de distancia lateral, orientación y velocidad.
 
 ### 8.3. Mejora del controlador: establecer primero la orientación deseada
 
@@ -594,7 +594,7 @@ $$
 \boxed{
 \theta_{\mathrm{obj}}
 =
-\operatorname{sat}
+\mathrm{sat}
 \left(
 \frac{K_y}{K_\theta}e_y,
 -10^\circ,
@@ -606,7 +606,7 @@ $$
 La función de saturación se define como:
 
 $$
-\operatorname{sat}(x,a,b)=
+\mathrm{sat}(x,a,b)=
 \begin{cases}
 a, & x<a,\\
 x, & a\leq x\leq b,\\
@@ -683,7 +683,7 @@ Finalmente, limitamos la velocidad angular a $\pm 0.30\ \mathrm{rad/s}$:
 $$
 \boxed{
 \omega=
-\operatorname{sat}
+\mathrm{sat}
 \left(
 K_\theta(\theta_{\mathrm{obj}}-e_\theta),
 -0.30,
@@ -958,8 +958,8 @@ En el siguiente video se presenta una prueba del controlador de la fase 1, utili
 | (1) | $e_y\approx\dfrac{d_i-d_d}{2}$ | Estimación del error lateral a partir del LiDAR. |
 | (2) | $e_y=\dfrac{r_i-r_d}{2}\cos(e_\theta)$ | Corrección geométrica ideal, deducida pero no implementada. |
 | (3) | $P_k=(r_k\cos\theta_k,\;r_k\sin\theta_k)$ | Conversión de mediciones polares del LiDAR a coordenadas cartesianas. |
-| (4) | $\alpha_0=\operatorname{atan2}(\Delta y,\Delta x)$ | Cálculo de la dirección de una pared. |
-| (5) | $\alpha=\operatorname{normalizar}_{\pi}(\alpha_0)$ | Normalización de la orientación de una pared módulo $\pi$. |
+| (4) | $\alpha_0=\mathrm{atan2}(\Delta y,\Delta x)$ | Cálculo de la dirección de una pared. |
+| (5) | $\alpha=\mathrm{normalizar}_{\pi}(\alpha_0)$ | Normalización de la orientación de una pared módulo $\pi$. |
 | (6) | $e_\theta=-\alpha$ | Estimación del error angular respecto al pasillo. |
 | (7) | $M\geq 2(R+\varepsilon)$ | Condición geométrica conservadora para circular con holgura. |
 | (8) | $h=\dfrac{M}{2}-\lvert e_y\rvert-R$ | Estimación de la holgura lateral mínima disponible. |
@@ -967,9 +967,9 @@ En el siguiente video se presenta una prueba del controlador de la fase 1, utili
 | (10) | $d_{\mathrm{centro}}=d_{\mathrm{LiDAR}}+x_s$ | Compensación del desplazamiento longitudinal del LiDAR. |
 | (11) | $d_{\mathrm{LiDAR,umbral}}=\dfrac{M}{2}+\delta_f-x_s$ | Cálculo del umbral de parada frontal. |
 | (12) | $\omega=K_y e_y-K_\theta e_\theta$ | Ley de control proporcional inicial. |
-| (13) | $\omega=\operatorname{sat}(\omega_{\mathrm{sin\ sat}},-0.30,+0.30)$ | Limitación de la velocidad angular en rad/s. |
-| (14) | $\theta_{\mathrm{obj}}=\operatorname{sat}\left(\dfrac{K_y}{K_\theta}e_y,-10^\circ,+10^\circ\right)$ | Cálculo de la orientación deseada con límite angular. |
-| (15) | $\omega=\operatorname{sat}\left(K_\theta(\theta_{\mathrm{obj}}-e_\theta),-0.30,+0.30\right)$ | Ley de control angular mejorada, con salida en rad/s. |
+| (13) | $\omega=\mathrm{sat}(\omega_{\mathrm{sin\ sat}},-0.30,+0.30)$ | Limitación de la velocidad angular en rad/s. |
+| (14) | $\theta_{\mathrm{obj}}=\mathrm{sat}\left(\dfrac{K_y}{K_\theta}e_y,-10^\circ,+10^\circ\right)$ | Cálculo de la orientación deseada con límite angular. |
+| (15) | $\omega=\mathrm{sat}\left(K_\theta(\theta_{\mathrm{obj}}-e_\theta),-0.30,+0.30\right)$ | Ley de control angular mejorada, con salida en rad/s. |
 | (16) | $\dot e_y\approx-v\sin(e_\theta)$ | Interpretación cinemática de la evolución del error lateral. |
 
 

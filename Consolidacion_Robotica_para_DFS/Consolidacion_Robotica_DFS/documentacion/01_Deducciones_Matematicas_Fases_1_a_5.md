@@ -44,7 +44,7 @@ El LiDAR no genera necesariamente muestras en grados exactos; la dirección del 
 
 $$
 \alpha_i=\alpha_{\min}+i\Delta\alpha,
-\qquad i\approx\operatorname{round}\left(\frac{\alpha_{\mathrm{pedida}}-\alpha_{\min}}{\Delta\alpha}\right).
+\qquad i\approx\mathrm{round}\left(\frac{\alpha_{\mathrm{pedida}}-\alpha_{\min}}{\Delta\alpha}\right).
 $$
 
 Para una lectura válida en coordenadas polares:
@@ -114,11 +114,11 @@ En el informe original se discutieron $R=0.15$ m y una reserva local de $0.05$ m
 Un control conceptual de rumbo objetivo tiene forma:
 
 $$
-\theta_{\mathrm{obj}}=\operatorname{sat}\!\left(\frac{K_y}{K_\theta}e_y,\ -\theta_{\max},\theta_{\max}\right),
+\theta_{\mathrm{obj}}=\mathrm{sat}\!\left(\frac{K_y}{K_\theta}e_y,\ -\theta_{\max},\theta_{\max}\right),
 $$
 
 $$
-\boxed{\omega=\operatorname{sat}\!\left(K_\theta(\theta_{\mathrm{obj}}-e_{\theta,L}),\ -\omega_{\max},\omega_{\max}\right)}.
+\boxed{\omega=\mathrm{sat}\!\left(K_\theta(\theta_{\mathrm{obj}}-e_{\theta,L}),\ -\omega_{\max},\omega_{\max}\right)}.
 $$
 
 La versión estudiada en fase 1 utilizó $K_y=2.0$ y $K_\theta=1.0$, con saturación del rumbo deseado alrededor de $\pm10^\circ$ y, en aquel ensayo, $|\omega|\le0.30$ rad/s. **No confundir estos límites históricos con los de fases posteriores** (que pueden imponer, por ejemplo, 0.20 rad/s).
@@ -130,11 +130,11 @@ La idea central deducida fue **corregir primero la orientación deseada y ajusta
 La odometría proporciona una segunda fuente temporal de referencia:
 
 $$
-\theta_{\mathrm{ref}}=\operatorname{wrap}(\theta_{O,0}-e_{\theta,L,0}),
+\theta_{\mathrm{ref}}=\mathrm{wrap}(\theta_{O,0}-e_{\theta,L,0}),
 $$
 $$
-e_{\theta,O}=\operatorname{wrap}(\theta_O-\theta_{\mathrm{ref}}),\qquad
-\Delta_\theta=\left|\operatorname{wrap}(e_{\theta,L}-e_{\theta,O})\right|.
+e_{\theta,O}=\mathrm{wrap}(\theta_O-\theta_{\mathrm{ref}}),\qquad
+\Delta_\theta=\left|\mathrm{wrap}(e_{\theta,L}-e_{\theta,O})\right|.
 $$
 
 Se analizaron tolerancias de coherencia próximas a $5^\circ$ y confirmaciones por barridos. Las reglas precisas se deben consultar por módulo porque evolucionaron a lo largo de las fases.
@@ -207,7 +207,7 @@ $$\dot x=v\cos\theta,\qquad\dot y=v\sin\theta,\qquad\dot\theta=\omega,\qquad v=0
 
 El objetivo angular es:
 
-$$\boxed{\theta^*=\operatorname{wrap}(\theta_0\pm\pi/2)}.$$
+$$\boxed{\theta^*=\mathrm{wrap}(\theta_0\pm\pi/2)}.$$
 
 Se emplearon velocidades angulares por etapas: aproximadamente 0.30 rad/s lejos del objetivo y 0.10 rad/s en los últimos grados, con freno al alcanzar la tolerancia. También se comprobaron márgenes del contorno respecto a paredes y el desplazamiento no deseado.
 
@@ -297,7 +297,7 @@ $$\boxed{\widehat M_k=d_{L,k}+d_{R,k}}.$$
 
 La estimación es admisible solo cuando ambos lados muestran pared y la geometría supera filtros de estabilidad. Se dispone de una secuencia $\widehat M_k$; una mediana de observaciones aceptadas disminuye sensibilidad a puntos atípicos:
 
-$$\boxed{\widehat M=\operatorname{mediana}(\widehat M_1,\ldots,\widehat M_n)}.$$
+$$\boxed{\widehat M=\mathrm{mediana}(\widehat M_1,\ldots,\widehat M_n)}.$$
 
 Cuando comienza la apertura, se congela el último ancho confiable. Esto respeta la hipótesis del simulador de ancho nominal constante, pero no depende de introducir $0.80$ como verdad incuestionable.
 
@@ -376,11 +376,11 @@ La maniobra validada es **girar 180° y avanzar hacia la intersección en un nue
 
 Un objetivo absoluto se escribe:
 
-$$\theta^*=\operatorname{wrap}(\theta_0\pm\pi).$$
+$$\theta^*=\mathrm{wrap}(\theta_0\pm\pi).$$
 
 Pero si se mide la rotación progresiva por diferencias de ángulos, hay que corregir el salto $+\pi\leftrightarrow-\pi$:
 
-$$\Delta\theta_k=\operatorname{wrap}(\theta_k-\theta_{k-1}),\qquad
+$$\Delta\theta_k=\mathrm{wrap}(\theta_k-\theta_{k-1}),\qquad
 \boxed{\Theta_{\mathrm{acum}}=\sum_k\Delta\theta_k}.$$
 
 La parada se hace cuando la rotación acumulada se acerca a $\pm\pi$, conservando $v=0$. El script de fase 5.1 controla además la distancia LiDAR mínima, el movimiento involuntario y la duración máxima del giro. En el archivo existente: `MIN_DIST_GIRO=0.30`, `MAX_DESPLAZAMIENTO=0.045`, `TOL_FINAL=5°`.
@@ -389,7 +389,7 @@ La parada se hace cuando la rotación acumulada se acerca a $\pm\pi$, conservand
 
 El rumbo nuevo es aproximadamente:
 
-$$\theta_{\mathrm{vuelta}}=\operatorname{wrap}(\theta_{\mathrm{ida}}+\pi).$$
+$$\theta_{\mathrm{vuelta}}=\mathrm{wrap}(\theta_{\mathrm{ida}}+\pi).$$
 
 Proyectando sobre ese rumbo:
 
@@ -439,7 +439,7 @@ $$\boxed{e_p=\sqrt{(x_f-x_c)^2+(y_f-y_c)^2}}.$$
 
 Para orientación deseada $\theta_c$:
 
-$$\boxed{e_\theta=\operatorname{wrap}(\theta_f-\theta_c)}.$$
+$$\boxed{e_\theta=\mathrm{wrap}(\theta_f-\theta_c)}.$$
 
 Ejemplo frontal optimizado de 2026-12-01: $p_f=(2.621650,-0.000606)$, $p_c=(2.600,0)$, yaw final $3.140610$ rad y rumbo esperado $\pi$:
 
@@ -477,11 +477,11 @@ Las tres direcciones completaron el ciclo ida-vuelta y se observó precisión fi
 | $e_y=(d_L-d_R)/2$ | 1, 2, 3, 4, 5 | Informe F1; ajustes y compatibilidad en `recuperacion_pasillo_l_v2.py` |
 | Recta lateral y $e_\theta=-\arctan m$ | 1–5 | F1; `recuperacion_pasillo_l_v2.py` |
 | $d_{\mathrm{umbral}}=M/2+\delta-x_s$ | 1, 2, 3, 4, 5 | Informe F1; `seguimiento_final_cruce_cuatro_direcciones.py` |
-| $r_{\mathrm{esperado}}=d/|\sin\alpha|$ | 2, 3, 4, 5 | `detector_aperturas_v2.py`; `geometria_cruce.py` |
-| $\Delta x=d/|\tan\alpha_b|$ | 2, 3, 4, 5 | `geometria_cruce.borde_proximo` |
-| $s_b=\operatorname{proy}_{\theta_r}(p_b)$ | 4, 5 | `geometria_cruce.proyectar_borde_en_odom` |
+| $r_{\mathrm{esperado}}=d/\lvert\sin\alpha\rvert$ | 2, 3, 4, 5 | `detector_aperturas_v2.py`; `geometria_cruce.py` |
+| $\Delta x=d/\lvert\tan\alpha_b\rvert$ | 2, 3, 4, 5 | `geometria_cruce.borde_proximo` |
+| $s_b=\mathrm{proy}_{\theta_r}(p_b)$ | 4, 5 | `geometria_cruce.proyectar_borde_en_odom` |
 | $s_c=(s_I+s_D)/2+M/2$ | 3, 4, 5 | Análisis T/+; `aproximacion_cruce_cuatro_direcciones.py` y retorno |
-| $\Delta\theta=\operatorname{wrap}(\theta_k-\theta_{k-1})$ | 5 | `giro_retorno_180_cruce.py` |
+| $\Delta\theta=\mathrm{wrap}(\theta_k-\theta_{k-1})$ | 5 | `giro_retorno_180_cruce.py` |
 | $v(d)$ por tramo y confianza | 5.3 | `retorno_al_cruce_optimizado.velocidad_aproximacion` |
 | $RTF=\Delta t_{sim}/\Delta t_{real}$ | 5.3.1 | `diagnostico_tiempo_velocidad.py` |
 

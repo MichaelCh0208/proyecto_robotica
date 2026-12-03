@@ -59,7 +59,7 @@ Documentación y código:
 - [Deducciones matemáticas de las fases 1 a 5](Consolidacion_Robotica_para_DFS/Consolidacion_Robotica_DFS/documentacion/01_Deducciones_Matematicas_Fases_1_a_5.md)
 - [Análisis experimental, cambios y errores](Consolidacion_Robotica_para_DFS/Consolidacion_Robotica_DFS/documentacion/02_Analisis_Experimental_Cambios_y_Errores.md)
 - [Validación de la primera transición DFS](navegacion_autonoma/fases/fase_5_retorno_y_velocidad/documentacion/validacion_transicion_dfs_n0_n1.md)
-- [Guía del explorador MVP](LEEME_DFS_MVP.md)
+- [Guía del explorador MVP](Explorador_DFS_MVP/LEEME_DFS_MVP.md)
 - [Código del explorador MVP](navegacion_autonoma/planificacion/explorador_dfs_mvp.py)
 
 ## 5. Resultados experimentales

@@ -226,10 +226,10 @@ Durante `APROXIMAR`, la meta longitudinal ya está congelada, **pero el robot no
 - **Con dos paredes:** emplea la medición lateral actual del LiDAR, $e_y=(d_I-d_D)/2$. Así mantiene la corrección basada en paredes durante la aproximación.
 - **Sin ambas paredes:** utiliza una referencia lateral previamente establecida y la coordenada odométrica proyectada. El error temporal es $e_{y,\mathrm{odom}}=l_{\mathrm{centro,ref}}-l(P)$, donde $l_{\mathrm{centro,ref}}$ fue fijada a partir de la referencia inicial. Esta opción evita interpretar el borde abierto del cruce como una pared longitudinal.
 
-En los dos casos el controlador también utiliza el error de rumbo odométrico $e_\psi=\operatorname{wrap}(\psi-\psi_{\mathrm{ref}})$ y calcula:
+En los dos casos el controlador también utiliza el error de rumbo odométrico $e_\psi=\mathrm{wrap}(\psi-\psi_{\mathrm{ref}})$ y calcula:
 
 $$
-\boxed{\omega=\operatorname{sat}(2.0e-1.3e_\psi,-0.20,+0.20)}
+\boxed{\omega=\mathrm{sat}(2.0e-1.3e_\psi,-0.20,+0.20)}
 $$
 
 Aquí $e$ representa **el error lateral seleccionado**, $e_y$ o $e_{y,\mathrm{odom}}$, según la disponibilidad de las paredes. La fórmula expresa el criterio programado para buscar el cruce y aproximarse a la meta; los límites y pequeñas zonas muertas también se aplican en el código. Este control conserva la idea anterior de corregir simultáneamente posición lateral y orientación, pero **no equivale a ejecutar de nuevo el nodo de la fase 1**.
@@ -267,7 +267,7 @@ Antes de iniciar la rotación, se exigen cinco **barridos nuevos** de LiDAR que 
 |---|---|---|
 | Distancia longitudinal residual | $\lvert s_{\mathrm{restante}}\rvert\leq0.045\ \mathrm{m}$ | El robot debe encontrarse a 4.5 cm o menos del centro longitudinal estimado. |
 | Error lateral odométrico | $\lvert e_{\perp}\rvert\leq0.065\ \mathrm{m}$ | El desplazamiento lateral respecto a la referencia inicial no debe superar 6.5 cm. |
-| Rumbo previo | $\lvert\operatorname{wrap}(\psi-\psi_{\mathrm{ref}})\rvert\leq8^\circ$ | El robot debe conservar una orientación aproximadamente alineada con el pasillo de entrada. |
+| Rumbo previo | $\lvert\mathrm{wrap}(\psi-\psi_{\mathrm{ref}})\rvert\leq8^\circ$ | El robot debe conservar una orientación aproximadamente alineada con el pasillo de entrada. |
 | Reposo lineal | $\lvert v_{\mathrm{odom}}\rvert\leq0.005\ \mathrm{m/s}$ | El robot debe haber dejado prácticamente de trasladarse. |
 | Reposo angular | $\lvert\omega_{\mathrm{odom}}\rvert\leq0.020\ \mathrm{rad/s}$ | El robot debe haber dejado prácticamente de rotar. |
 | Distancia mínima LiDAR | $d_{\min}\geq0.30\ \mathrm{m}$ | Las mediciones consideradas deben confirmar una separación mínima de 30 cm respecto a los obstáculos. |
@@ -295,7 +295,7 @@ $$
 Para un giro in situ se ordena $v=0$; así, idealmente el robot cambia orientación sin desplazarse. Definimos el sentido $\sigma=+1$ para izquierda y $\sigma=-1$ para derecha, y el progreso:
 
 $$
-\boxed{p=\sigma\operatorname{wrap}(\psi-\psi_0)}.
+\boxed{p=\sigma\mathrm{wrap}(\psi-\psi_0)}.
 $$
 
 El objetivo es $p=\pi/2$. La función `wrap` evita interpretar erróneamente un cruce del límite angular $-\pi/\pi$ como una vuelta en sentido contrario.
@@ -319,7 +319,7 @@ Después de girar, las lecturas laterales pueden corresponder todavía a bordes 
 La entrada usa $v=0.013\,\mathrm{m/s}$ y una corrección angular acotada:
 
 $$
-\boxed{\omega=\operatorname{sat}(-1.5e_\psi-0.9e_\perp,-0.10,+0.10)}.
+\boxed{\omega=\mathrm{sat}(-1.5e_\psi-0.9e_\perp,-0.10,+0.10)}.
 $$
 
 El máximo recorrido sin confirmar paredes es $0.78\,\mathrm m$. El rumbo de las nuevas paredes se estima a partir de **cinco observaciones** y se rechaza si difiere del rumbo odométrico de entrada más de $8^\circ$.
@@ -335,7 +335,7 @@ $$
 Cuando se acumulan cinco pares de paredes compatibles, se utilizan sus medianas para calcular:
 
 $$
-\boxed{e_y^{(2)}=\frac{\operatorname{mediana}(d_I)-\operatorname{mediana}(d_D)}{2}}.
+\boxed{e_y^{(2)}=\frac{\mathrm{mediana}(d_I)-\mathrm{mediana}(d_D)}{2}}.
 $$
 
 Se reutiliza la ley de control de centrado de las fases anteriores y se limita la velocidad angular a $0.20\,\mathrm{rad/s}$ en esta etapa. La velocidad lineal de recuperación es $0.025\,\mathrm{m/s}$ y se reduce a $0.013\,\mathrm{m/s}$ ante discrepancias angulares moderadas.
@@ -441,9 +441,9 @@ En `frente`, se omite la rotación pero se mantiene la necesidad de confirmar re
 | (7)  | $s_{\mathrm{centro}}=\dfrac{B_I+B_D}{2}+\dfrac{M}{2}$                           | Centro longitudinal estimado del cruce.                                           |
 | (8)  | $f>s_{\mathrm{centro}}-s_{\mathrm{robot}}+1.0$                                  | Comprobación de continuidad frontal adicional.                                    |
 | (9)  | $s_{\mathrm{restante}}=s_{\mathrm{centro}}-s(P)$                                | Distancia longitudinal pendiente.                                                 |
-| (10) | $p=\sigma\operatorname{wrap}(\psi-\psi_0)$                                      | Progreso angular del giro.                                                        |
+| (10) | $p=\sigma\mathrm{wrap}(\psi-\psi_0)$                                      | Progreso angular del giro.                                                        |
 | (11) | $e_y^{(1)}=\dfrac{M_{\mathrm{ref}}}{2}-d_D$                                     | Recuperación lateral utilizando la pared derecha.                                 |
-| (12) | $e_y^{(2)}=\dfrac{\operatorname{mediana}(d_I)-\operatorname{mediana}(d_D)}{2}$  | Recuperación bilateral.                                                           |
+| (12) | $e_y^{(2)}=\dfrac{\mathrm{mediana}(d_I)-\mathrm{mediana}(d_D)}{2}$  | Recuperación bilateral.                                                           |
 | (13) | $d_{\mathrm{normal}}=\dfrac{M_{\mathrm{ref}}}{2}-x_{\mathrm{offset}}+0.060$     | Umbral de parada frontal filtrada.                                                |
 | (14) | $d_{\mathrm{emergencia}}=\dfrac{M_{\mathrm{ref}}}{2}-x_{\mathrm{offset}}+0.015$ | Umbral de parada frontal inmediata.                                               |
 

@@ -49,7 +49,7 @@ No se reemplazan los mecanismos validados previamente. Se reutilizan la detecci�
 Al llegar al fondo del ramal, el robot tiene una orientación aproximada $\psi_{\mathrm{ida}}$. Tras rotar media vuelta, su nueva dirección esperada satisface:
 
 $$
-\boxed{\psi_{\mathrm{retorno}}\approx\operatorname{wrap}(\psi_{\mathrm{ida}}+\pi).}
+\boxed{\psi_{\mathrm{retorno}}\approx\mathrm{wrap}(\psi_{\mathrm{ida}}+\pi).}
 $$
 
 Se guarda la orientación **odómetrica real al terminar el giro** como referencia $\psi_{\mathrm{retorno}}$ (`yaw_retorno`), en vez de suponer que el giro físico produjo exactamente $180^\circ$.
@@ -104,7 +104,7 @@ Todas estas condiciones deben mantenerse durante cinco barridos consecutivos. Si
 Igual que en la fase 1, se selecciona el error lateral a partir de referencias confiables. Con cinco pares de paredes compatibles:
 
 $$
-\boxed{e_y=\frac{\operatorname{mediana}(d_I)-\operatorname{mediana}(d_D)}{2}.}
+\boxed{e_y=\frac{\mathrm{mediana}(d_I)-\mathrm{mediana}(d_D)}{2}.}
 $$
 
 Si no se ha consolidado el modo bilateral, se emplea la pared derecha:
@@ -146,12 +146,12 @@ Ordenamos $v=0$ y deseamos una variación angular de media vuelta. Definimos $\s
 ![Perfil teórico de aproximación](imagenes/acumulacion_angular_sin_saltos.png)
 
 
-El giro de 90° de la fase anterior podía medirse como $p=\sigma\operatorname{wrap}(\psi-\psi_0)$. Para **180°**, esa representación es delicada: exactamente en la frontera $\pm\pi$, el ángulo normalizado puede cambiar de signo y perder la continuidad del progreso.
+El giro de 90° de la fase anterior podía medirse como $p=\sigma\mathrm{wrap}(\psi-\psi_0)$. Para **180°**, esa representación es delicada: exactamente en la frontera $\pm\pi$, el ángulo normalizado puede cambiar de signo y perder la continuidad del progreso.
 
 En esta fase, el código conserva la lectura previa $\psi_{k-1}$ y calcula incrementos pequeños:
 
 $$
-\boxed{\delta\psi_k=\operatorname{wrap}(\psi_k-\psi_{k-1})},
+\boxed{\delta\psi_k=\mathrm{wrap}(\psi_k-\psi_{k-1})},
 \qquad
 \boxed{A_k=\sum_{j=1}^{k}\delta\psi_j},
 \qquad
@@ -183,8 +183,8 @@ Tras esperar $0.8\,\mathrm s$, el nodo exige reposo lineal y angular. También c
 | Distancia LiDAR mínima | $d_{\min}\ge0.30\,\mathrm m$ | No girar demasiado cerca de una superficie observada. |
 | Reposo previo | $0.8\,\mathrm s$ | Permitir que se complete la parada ante la pared. |
 | Barridos de confirmación | 5 nuevos | Exigir observaciones sucesivas antes de iniciar la rotación. |
-| Velocidad lineal odométrica | $|v_{\mathrm{odom}}|\le0.005\,\mathrm{m/s}$ | Exigir traslación residual pequeña. |
-| Velocidad angular odométrica | $|\omega_{\mathrm{odom}}|\le0.020\,\mathrm{rad/s}$ | Exigir rotación residual pequeña. |
+| Velocidad lineal odométrica | $\lvertv_{\mathrm{odom}}\rvert\le0.005\,\mathrm{m/s}$ | Exigir traslación residual pequeña. |
+| Velocidad angular odométrica | $\lvert\omega_{\mathrm{odom}}\rvert\le0.020\,\mathrm{rad/s}$ | Exigir rotación residual pequeña. |
 | Traslación durante giro | $\le0.045\,\mathrm m$ | Supervisar que la maniobra sea aproximadamente in situ. |
 | Duración máxima | $23\,\mathrm s$ | Detener ante una maniobra que no termina. |
 | Progreso angular admisible | No superar $195^\circ$ ni retroceder más de $4^\circ$ | Detectar sentido incorrecto o exceso de giro. |
@@ -202,11 +202,11 @@ Después del giro se conserva la nueva referencia $\psi_{\mathrm{retorno}}$ y se
 Para cada borde medido desde el LiDAR, el código calcula una coordenada longitudinal aproximada, compensando el offset del sensor:
 
 $$
-\boxed{B_I=\operatorname{proj}_R(P)+x_{\mathrm{offset}}+b_I},\qquad
-\boxed{B_D=\operatorname{proj}_R(P)+x_{\mathrm{offset}}+b_D},
+\boxed{B_I=\mathrm{proj}_R(P)+x_{\mathrm{offset}}+b_I},\qquad
+\boxed{B_D=\mathrm{proj}_R(P)+x_{\mathrm{offset}}+b_D},
 $$
 
-con $\operatorname{proj}_R(P)=P\cdot\mathbf u_R$. Estas expresiones representan la transformación longitudinal en el rumbo de retorno; en código se aplican mediante `proyectar_borde_en_odom(...)`.
+con $\mathrm{proj}_R(P)=P\cdot\mathbf u_R$. Estas expresiones representan la transformación longitudinal en el rumbo de retorno; en código se aplican mediante `proyectar_borde_en_odom(...)`.
 
 ### 6.2. Compatibilidad, estabilidad y centro
 
@@ -219,7 +219,7 @@ $$
 Se conservan **cinco observaciones recientes por lado** y se exige que la dispersión de cada conjunto sea como máximo $0.05\,\mathrm m$. El código requiere además una racha de cinco verificaciones estables sobre esas ventanas. Una vez confirmada la geometría, congela la meta:
 
 $$
-\boxed{s_{\mathrm{centro,R}}=\frac{\operatorname{mediana}(B_I)+\operatorname{mediana}(B_D)}{2}+\frac{M}{2}.}
+\boxed{s_{\mathrm{centro,R}}=\frac{\mathrm{mediana}(B_I)+\mathrm{mediana}(B_D)}{2}+\frac{M}{2}.}
 $$
 
 Se reutiliza el ancho $M$ previamente congelado, cuya banda admitida en esta etapa es $0.55\le M\le1.0\,\mathrm m$. El faltante calculado al confirmar el centro debe encontrarse entre **0.30 m y 1.75 m**; fuera de ese intervalo se rechaza la meta.
@@ -243,8 +243,8 @@ Durante `RETORNO_APROXIMAR`, si ambas paredes son compatibles se estima $e_y$ me
 El control angular aplicado en esta aproximación es:
 
 $$
-\boxed{\omega=\operatorname{sat}(2.0e_y-1.3e_{\psi,R},-0.20,+0.20)},
-\qquad e_{\psi,R}=\operatorname{wrap}(\psi-\psi_{\mathrm{retorno}}).
+\boxed{\omega=\mathrm{sat}(2.0e_y-1.3e_{\psi,R},-0.20,+0.20)},
+\qquad e_{\psi,R}=\mathrm{wrap}(\psi-\psi_{\mathrm{retorno}}).
 $$
 
 En el código existe una banda muerta: si $|e_y|<0.005\,\mathrm m$ y $|e_{\psi,R}|<0.5^\circ$, se ordena $\omega=0$.
@@ -373,13 +373,13 @@ El diagrama presenta el flujo principal. Las pausas de comprobación, los camino
 | (1) | $\mathbf u_R=(\cos\psi_R,\sin\psi_R)$ | Dirección de regreso. |
 | (2) | $\Delta s_R=(P-P_0)\cdot\mathbf u_R$ | Avance odométrico de regreso. |
 | (3) | $\Delta l_R=(P-P_0)\cdot\mathbf n_R$ | Desviación lateral odométrica. |
-| (4) | $\delta\psi_k=\operatorname{wrap}(\psi_k-\psi_{k-1})$ | Incremento angular por observación. |
+| (4) | $\delta\psi_k=\mathrm{wrap}(\psi_k-\psi_{k-1})$ | Incremento angular por observación. |
 | (5) | $p_k=\sigma\sum_{j=1}^k\delta\psi_j$ | Progreso dirigido hacia 180°. |
 | (6) | $e_{180}=\pi-p_k$ | Ángulo pendiente del giro. |
-| (7) | $|B_I-B_D|\le0.08\,\mathrm m$ | Compatibilidad longitudinal de bordes. |
-| (8) | $s_{\mathrm{centro,R}}=(\operatorname{mediana}(B_I)+\operatorname{mediana}(B_D))/2+M/2$ | Centro del cruce durante el regreso. |
+| (7) | $\lvertB_I-B_D\rvert\le0.08\,\mathrm m$ | Compatibilidad longitudinal de bordes. |
+| (8) | $s_{\mathrm{centro,R}}=(\mathrm{mediana}(B_I)+\mathrm{mediana}(B_D))/2+M/2$ | Centro del cruce durante el regreso. |
 | (9) | $s_{\mathrm{restante,R}}=s_{\mathrm{centro,R}}-P\cdot\mathbf u_R$ | Distancia pendiente hacia centro. |
-| (10) | $\omega=\operatorname{sat}(2e_y-1.3e_{\psi,R},-0.20,0.20)$ | Corrección angular en retorno. |
+| (10) | $\omega=\mathrm{sat}(2e_y-1.3e_{\psi,R},-0.20,0.20)$ | Corrección angular en retorno. |
 | (11) | $d_{\mathrm{normal}}=M/2-x_{\mathrm{offset}}+0.060$ | Parada frontal normal. |
 | (12) | $d_{\mathrm{emergencia}}=M/2-x_{\mathrm{offset}}+0.015$ | Parada frontal de emergencia. |
 | (13) | $\mathrm{RTF}_{\mathrm{obs}}=\Delta t_{\mathrm{sim}}/\Delta t_{\mathrm{real}}$ | Comparación de tiempos. |
